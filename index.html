@@ -406,13 +406,86 @@ async function startEdit(){if(!MiraDB.isConfigured()){setEditMode(true);return}i
 async function refreshAuth(){CURRENT_USER=await MiraDB.getUser();if(CURRENT_USER){USER_ROLE=await MiraDB.getRole(CURRENT_USER.id);document.getElementById("userChip").style.display="inline-block";document.getElementById("userChip").textContent=CURRENT_USER.email+" · "+USER_ROLE;document.getElementById("loginOpenBtn").style.display="none";document.getElementById("logoutBtn").style.display="inline-block";if(USER_ROLE==="viewer")document.getElementById("editBtn").textContent="View Only"}else{document.getElementById("userChip").style.display="none";document.getElementById("loginOpenBtn").style.display="inline-block";document.getElementById("logoutBtn").style.display="none"}}
 async function initLive(){try{const local=localStorage.getItem("mira2027_inputs");if(local)LIVE_STATE={...DEFAULT_INPUTS,...JSON.parse(local)};if(MiraDB.isConfigured()){await refreshAuth();try{await loadInputs();await loadComments();setStatus("SUPABASE LIVE","live")}catch(e){console.warn(e);setStatus("SUPABASE ERROR · LOCAL FALLBACK","warn")}}else setStatus("LOCAL DEMO MODE","warn")}finally{tagComments();bindInputs();updateCalcUI();refreshExecutiveNumbers();setEditMode(false)}}
 
-document.addEventListener("DOMContentLoaded",async()=>{
- document.getElementById("editBtn")?.addEventListener("click",startEdit);document.getElementById("saveBtn")?.addEventListener("click",saveChanges);document.getElementById("cancelBtn")?.addEventListener("click",cancelChanges);
- document.getElementById("loginOpenBtn")?.addEventListener("click",()=>document.getElementById("authOverlay").style.display="flex");
- document.getElementById("loginBtn")?.addEventListener("click",async()=>{const msg=document.getElementById("loginMsg");msg.textContent="Signing in…";try{await MiraDB.signIn(document.getElementById("loginEmail").value.trim(),document.getElementById("loginPassword").value);document.getElementById("authOverlay").style.display="none";msg.textContent="";await refreshAuth()}catch(e){msg.textContent=e.message||"Sign-in failed"}});
- document.getElementById("logoutBtn")?.addEventListener("click",async()=>{await MiraDB.signOut();await refreshAuth();setEditMode(false)});
- initLive();
+<script src="supabase.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+  document
+    .getElementById("editBtn")
+    ?.addEventListener("click", startEdit);
+
+  document
+    .getElementById("saveBtn")
+    ?.addEventListener("click", saveChanges);
+
+  document
+    .getElementById("cancelBtn")
+    ?.addEventListener("click", cancelChanges);
+
+  document
+    .getElementById("loginOpenBtn")
+    ?.addEventListener("click", () => {
+      document.getElementById("authOverlay").style.display = "flex";
+    });
+
+  document
+    .getElementById("loginBtn")
+    ?.addEventListener("click", async () => {
+
+      const msg =
+        document.getElementById("loginMsg");
+
+      msg.textContent = "Signing in…";
+
+      try {
+
+        await MiraDB.signIn(
+          document
+            .getElementById("loginEmail")
+            .value
+            .trim(),
+
+          document
+            .getElementById("loginPassword")
+            .value
+        );
+
+        document
+          .getElementById("authOverlay")
+          .style.display = "none";
+
+        msg.textContent = "";
+
+        await refreshAuth();
+
+      } catch (e) {
+
+        console.error("Login error:", e);
+
+        msg.textContent =
+          e.message || "Sign-in failed";
+      }
+    });
+
+  document
+    .getElementById("logoutBtn")
+    ?.addEventListener("click", async () => {
+
+      await MiraDB.signOut();
+
+      await refreshAuth();
+
+      setEditMode(false);
+    });
+
+  initLive();
+
 });
+</script>
+
+</body>
+</html>
 </script>
 <script src="supabase.js"></script>
 </body></html>
