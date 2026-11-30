@@ -30,33 +30,19 @@ table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:9px 7px;b
 .callout{padding:15px;border-radius:10px;background:var(--nav);color:#fff;font-size:10px;line-height:1.7}.callout h3{color:#fff;margin-bottom:7px}
 .footerline{margin-top:18px;color:#929b96;font-size:8px;text-align:right}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.span8,.span7,.span6,.span5,.span4,.span3{grid-column:span 12}.side{width:205px}.main{margin-left:205px;width:calc(100% - 205px)}}
-
-.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.swot-box{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfaf7}.swot-title{font-size:9px;letter-spacing:1px;font-weight:800;color:var(--nav2);text-transform:uppercase;margin-bottom:7px}.editable{width:100%;border:1px dashed transparent;background:transparent;font:inherit;color:var(--ink);line-height:1.6;resize:vertical;outline:none}.editable:focus{border-color:var(--accent);background:#fff}.strategic-edit{font-size:10px;min-height:92px}.full-edit{min-height:70px}.editable-table{width:100%;border-collapse:collapse;font-size:9px}.editable-table th{text-align:left;color:#8a948e;font-size:8px;letter-spacing:.7px;text-transform:uppercase;padding:7px;border-bottom:1px solid var(--line)}.editable-table td{padding:6px;border-bottom:1px solid var(--line)}.editable-table input{width:100%;border:1px dashed transparent;background:transparent;padding:6px;font:inherit;color:var(--ink);outline:none;min-width:0}.editable-table input:focus{border-color:var(--accent);background:#fff}.edit-actions{display:flex;align-items:center;gap:10px;margin-top:10px}.save-local{border:1px solid var(--nav2);background:var(--nav);color:#fff;border-radius:7px;padding:7px 10px;font-size:9px;cursor:pointer}.save-status{font-size:9px;color:var(--nav2)}
-
 </style>
 
-<style id="management-engine-css">
-.reco{margin-top:14px;border:1px solid #dfe5df;border-left:4px solid #173f35;border-radius:10px;padding:14px 16px;background:#fbfcfb}
-.reco h3{margin:0 0 7px;font-size:12px}
-.reco .status{font-size:10px;font-weight:800;letter-spacing:.06em}
-.reco p{font-size:10px;line-height:1.6;margin:6px 0}
-.reco .decision{margin-top:9px;padding:9px 11px;border-radius:7px;background:#f0f5f1;font-size:10px}
-.editbar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;background:#fff;border:1px solid #e1e5e1;border-radius:9px;margin-bottom:14px}
-.editbar small{color:#68736d;font-size:9px}
-.btn{border:0;border-radius:6px;padding:8px 12px;font-size:9px;font-weight:700;cursor:pointer}
-.btn.primary{background:#173f35;color:#fff}.btn.secondary{background:#eef2ef;color:#173f35}
-.driver-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.driver{border:1px solid #e0e5e1;border-radius:8px;padding:10px;background:#fff}
-.driver label{display:block;font-size:8px;color:#68736d;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
-.driver input{width:100%;box-sizing:border-box;border:1px solid #d8ded9;border-radius:5px;padding:7px;text-align:right;font-size:10px}
-@media(max-width:900px){.driver-grid{grid-template-columns:1fr}.editbar{align-items:flex-start;flex-direction:column}}
-</style>
-
-
-<style id="revision-css">
-.orgchart{padding:8px 4px 2px}.orgnode{border:1px solid #dfe5df;background:#fff;border-radius:9px;padding:11px;text-align:center;min-height:60px}.orgnode b{display:block;font-size:9px;letter-spacing:.04em}.orgnode span{display:block;font-size:9px;color:#6b766f;line-height:1.5;margin-top:4px}.orgnode em{font-style:normal;color:#315c4d}.orgnode.gm{max-width:300px;margin:0 auto;background:#173f35;color:#fff;border-color:#173f35}.orgnode.gm span{color:#dce8e1}.orgline{width:2px;height:16px;background:#cfd7d1;margin:0 auto}.orggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative}.orggrid:before{content:"";position:absolute;left:16.66%;right:16.66%;top:-7px;border-top:2px solid #cfd7d1}.comment.comment-editable{outline:2px dashed #9bb5a8;background:#f7fbf8;cursor:text}.comment-editable[contenteditable="true"]:focus{outline:2px solid #315c4d}
-.comment-actions{display:flex;justify-content:flex-end;gap:7px;margin-bottom:10px}.comment-actions .btn{font-size:8px;padding:6px 9px}
-@media(max-width:900px){.orggrid{grid-template-columns:1fr}.orggrid:before{display:none}}
+<style id="live-style">
+.live-toolbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:9px 22px;background:rgba(255,255,255,.96);border-bottom:1px solid #dfe4df;backdrop-filter:blur(8px)}
+.live-status{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:800;letter-spacing:.09em;color:#66736d}.status-dot{width:8px;height:8px;border-radius:50%;background:#9aa59f;display:inline-block}.status-dot.live{background:#2f765f}.status-dot.warn{background:#c58c3a}.save-time{font-weight:500;letter-spacing:0;color:#8a938f}
+.live-actions{display:flex;gap:7px}.live-btn{border:1px solid #d7ddd8;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:800;cursor:pointer}.live-btn.primary{background:#153f34;color:#fff;border-color:#153f34}.live-btn.secondary{background:#fff;color:#24322d}
+.live-driver-panel{margin:0 0 18px;padding:16px;border:1px solid #dce2dd;border-radius:11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.03)}.live-panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.live-panel-head h3{margin:3px 0 0}.eyebrow{font-size:8px;font-weight:900;letter-spacing:.12em;color:#84908a}.edit-badge{font-size:8px;font-weight:800;color:#557066;background:#edf4f0;border-radius:999px;padding:5px 8px}
+.driver-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.driver-grid label{font-size:8px;font-weight:800;color:#69756f;text-transform:uppercase;letter-spacing:.05em}.driver-grid input{display:block;width:100%;margin-top:5px;border:1px solid #d9dfda;border-radius:6px;padding:8px;text-align:right;font-size:11px;color:#1f2d27;background:#f8faf8}.driver-grid input:disabled{background:#f3f5f3;color:#69756f}.driver-grid input.editing{background:#fff;border-color:#8da99d;box-shadow:0 0 0 2px rgba(62,110,92,.08)}
+.driver-result{margin-top:12px;padding:10px 12px;background:#f0f5f2;border-left:3px solid #2f6654;display:flex;justify-content:space-between;align-items:center}.driver-result span{font-size:9px;color:#68756e}.driver-result strong{font-size:16px;color:#173f35}
+.driver-result-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.driver-result-grid div{background:#f7f9f7;border:1px solid #e3e7e4;border-radius:8px;padding:10px}.driver-result-grid span{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:#87918c}.driver-result-grid strong{display:block;margin-top:5px;font-size:14px;color:#1d2c26}
+.live-readonly{opacity:.72}.input.saved{border-color:#7ba38f;background:#f3f8f5}
+@media(max-width:1100px){.driver-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-result-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.live-toolbar{padding:8px 12px}.driver-grid{grid-template-columns:1fr}.driver-result-grid{grid-template-columns:1fr 1fr}.live-status{font-size:8px}}
 </style>
 </head>
 <body>
@@ -67,62 +53,45 @@ table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:9px 7px;b
 <div class="sidefoot">2027 BUDGET & BUSINESS PLAN<br>Management & Revenue Command Center<br><br>Prototype — numbers to be validated before final approval</div>
 </aside>
 <main class="main">
+
+<div id="liveToolbar" class="live-toolbar">
+  <div class="live-status">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="dataStatus">LOCAL PROTOTYPE DATA</span>
+    <span class="save-time" id="saveTime"></span>
+  </div>
+  <div class="live-actions">
+    <button class="live-btn secondary" id="editBtn" type="button">✎ Edit Budget</button>
+    <button class="live-btn primary" id="saveBtn" type="button" style="display:none">Save Changes</button>
+    <button class="live-btn secondary" id="cancelBtn" type="button" style="display:none">Cancel</button>
+  </div>
+</div>
+
 <div class="top"><div><div class="title" id="pageTitle">Executive</div><div class="sub">Mira Hotel & Recovery · FY 2027 · Budget + Business Plan</div></div>
-<div class="actions"><button class="pill" onclick="setPage('executive')">FY 2027 ▾</button><button class="pill" onclick="alert('Prototype: this will become the scenario selector in the final version.')">Base Case ▾</button><button class="pill" id="commentToggle" data-editing="false" onclick="toggleComments()">Edit Comments</button></div></div>
+<div class="actions"><button class="pill" onclick="setPage('executive')">FY 2027 ▾</button><button class="pill" onclick="alert('Prototype: this will become the scenario selector in the final version.')">Base Case ▾</button></div></div>
 
 <section class="page active" id="executive">
-<div class="hero"><h2>2027 Executive Plan</h2><p><b>Owner view:</b> one screen to compare the latest closed 2026 actual performance with the 2027 budget, then drill into the monthly target and detailed cost structure. 2026 is shown as Closing Forecast, so the owner can compare the 2027 plan against the expected full-year 2026 result rather than a partial-year actual.</p></div>
-
-<div class="editbar">
-  <div><b>Management Control</b><br><small>Owner target can be changed here. The recommendation below is calculated from the model GOP margin.</small></div>
-  <button class="btn primary" onclick="savePrototypeDriver()">Save Driver</button>
-</div>
-<div class="card" style="margin-bottom:14px">
-  <h3>GOP Target & Management Recommendation</h3>
-  <div class="driver-grid">
-    <div class="driver"><label>Owner GOP Target %</label><input id="ownerGopTarget" type="number" step="0.1" value="40"></div>
-    <div class="driver"><label>Current Model GOP Margin %</label><input id="modelGopMargin" type="number" step="0.1" value="38.4" oninput="calculateGopRecommendation()"></div>
-    <div class="driver"><label>Gap to Target (pts)</label><input id="gopGap" type="text" value="1.6" disabled></div>
-  </div>
-  <div id="gopRecommendation" class="reco"></div>
-</div>
-
-<div class="card" style="margin-bottom:14px">
-<h3>2026 Closing Forecast — Management Input</h3>
-<p class="sectionnote">Enter the latest full-year 2026 closing forecast here. These figures will replace the Jan-Oct / annualised comparison in the Executive view. The initial values below are only working placeholders and should be replaced with your final 2026 closing forecast.</p>
-<div class="driver-grid">
-<div class="driver"><label>Revenue (IDR B)</label><input id="cfRevenue" type="number" step="0.01" value="11.76" oninput="updateClosingForecast()"></div>
-<div class="driver"><label>GOP (IDR B)</label><input id="cfGopInput" type="number" step="0.01" value="4.27" oninput="updateClosingForecast()"></div>
-<div class="driver"><label>GOP Margin %</label><input id="cfMargin" type="number" step="0.1" value="36.3" oninput="updateClosingForecast()"></div>
-<div class="driver"><label>Occupancy %</label><input id="cfOccInput" type="number" step="0.1" value="84.8" oninput="updateClosingForecast()"></div>
-<div class="driver"><label>ADR (IDR M)</label><input id="cfAdrInput" type="number" step="0.001" value="2.209" oninput="updateClosingForecast()"></div>
-<div class="driver"><label>Forecast Status</label><input type="text" value="Working forecast" disabled></div>
-</div>
-</div>
+<div class="hero"><h2>2027 Executive Plan</h2><p><b>Owner view:</b> one screen to compare the latest closed 2026 actual performance with the 2027 budget, then drill into the monthly target and detailed cost structure. 2026 actual shown here is Jan-Oct, the latest closed period in the financial statement.</p></div>
 <div class="kpis">
 <div class="kpi"><div class="klabel">2027 TOTAL REVENUE</div><div class="kvalue">IDR 14.16B</div><div class="kmeta">FY budget target</div></div>
-<div class="kpi"><div class="klabel">2026 CLOSING FORECAST</div><div class="kvalue" id="cfRevenueKpi">IDR 11.76B</div><div class="kmeta">Editable management forecast</div></div>
-<div class="kpi"><div class="klabel">2027 REVENUE GROWTH</div><div class="kvalue" id="growthKpi">+20.4%</div><div class="kmeta">vs 2026 closing forecast</div></div>
+<div class="kpi"><div class="klabel">2026 ACTUAL JAN-OCT</div><div class="kvalue">IDR 9.80B</div><div class="kmeta">Latest closed actual</div></div>
+<div class="kpi"><div class="klabel">2027 REVENUE GROWTH*</div><div class="kvalue">+20.4%</div><div class="kmeta">vs 2026 annualised run-rate</div></div>
 <div class="kpi"><div class="klabel">2027 OCCUPANCY</div><div class="kvalue">87.0%</div><div class="kmeta">12 rooms · 4,380 RN</div></div>
 <div class="kpi"><div class="klabel">2027 ADR</div><div class="kvalue">IDR 2.353M</div><div class="kmeta">budget planning level</div></div>
 <div class="kpi"><div class="klabel">2027 GOP</div><div class="kvalue">IDR 5.44B</div><div class="kmeta">38.4% margin</div></div>
 </div>
 <div class="grid">
-<div class="card span8"><h3>2026 Closing Forecast vs 2027 Budget — Executive Bridge</h3>
-<table id="executiveBridge"><tr><th>Metric</th><th>2026 Closing Forecast</th><th>2027 Budget</th><th>2027 vs 2026 Forecast</th></tr>
-<tr><td>Total Revenue</td><td id="cfTotal">IDR 11.76B</td><td class="pos">IDR 14.16B</td><td class="pos" id="revGrowthBridge">+20.4%</td></tr>
-<tr><td>Room Revenue</td><td>IDR 8.20B</td><td class="pos">IDR 8.96B</td><td class="pos">+9.4%</td></tr>
-<tr><td>F&B Revenue</td><td>IDR 2.54B</td><td class="pos">IDR 2.73B</td><td class="pos">+7.7%</td></tr>
-<tr><td>Recovery</td><td>IDR 714.7M</td><td class="pos">IDR 828.0M</td><td class="pos">+15.8%</td></tr>
-<tr><td>Spa</td><td>IDR 62.0M</td><td class="pos">IDR 1.22B</td><td class="pos">+1,869%</td></tr>
-<tr><td>Ancillary</td><td>IDR 228.7M</td><td class="pos">IDR 416.2M</td><td class="pos">+81.9%</td></tr>
-<tr><td>GOP</td><td id="cfGop">IDR 4.27B</td><td class="pos">IDR 5.44B</td><td class="pos" id="gopGrowthBridge">+27.6%</td></tr>
-<tr><td>Occupancy</td><td id="cfOcc">84.8%</td><td class="pos">87.0%</td><td class="pos" id="occGapBridge">+2.2 pts</td></tr>
-<tr><td>ADR</td><td id="cfAdr">IDR 2.209M</td><td class="pos">IDR 2.353M</td><td class="pos" id="adrGrowthBridge">+6.5%</td></tr>
-</table>
-<div class="comment" data-comment-key="executive-read"><strong>MANAGEMENT READ</strong><br>The major 2027 step-change is not Rooms alone. The budget assumes Spa becomes a material revenue engine, while Rooms, F&B and Recovery continue to grow from the 2026 closing forecast. This comparison should be used as the owner's primary year-on-year planning view.</div>
-</div>
-</div>
+<div class="card span8"><h3>2026 Actual vs 2027 Budget — Executive Bridge</h3><table><tr><th>Metric</th><th>2026 Actual Jan-Oct</th><th>2026 Annualised Run-rate</th><th>2027 Budget</th><th>2027 vs Run-rate</th></tr>
+<tr><td>Total Revenue</td><td>IDR 9.80B</td><td>IDR 11.76B</td><td class="pos">IDR 14.16B</td><td class="pos">+20.4%</td></tr>
+<tr><td>Room Revenue</td><td>IDR 6.83B</td><td>IDR 8.20B</td><td class="pos">IDR 8.96B</td><td class="pos">+9.4%</td></tr>
+<tr><td>F&B Revenue</td><td>IDR 2.11B</td><td>IDR 2.54B</td><td class="pos">IDR 2.73B</td><td class="pos">+7.7%</td></tr>
+<tr><td>Recovery</td><td>IDR 595.6M</td><td>IDR 714.7M</td><td class="pos">IDR 828.0M</td><td class="pos">+15.8%</td></tr>
+<tr><td>Spa</td><td>IDR 51.7M</td><td>IDR 62.0M</td><td class="pos">IDR 1.22B</td><td class="pos">+1,869%</td></tr>
+<tr><td>Ancillary</td><td>IDR 228.7M</td><td>IDR 228.7M</td><td class="pos">IDR 416.2M</td><td class="pos">+81.9%</td></tr>
+<tr><td>EBITDA / GOP</td><td>IDR 3.56B</td><td>IDR 4.27B</td><td class="pos">IDR 5.44B</td><td class="pos">+27.6%</td></tr>
+<tr><td>Occupancy</td><td>84.8%</td><td>84.8%</td><td class="pos">87.0%</td><td class="pos">+2.2 pts</td></tr>
+<tr><td>ADR</td><td>IDR 2.202M</td><td>IDR 2.209M</td><td class="pos">IDR 2.353M</td><td class="pos">+6.5%</td></tr>
+</table><div class="comment"><strong>MANAGEMENT READ</strong><br>The major 2027 step-change is not Rooms alone. The budget assumes Spa becomes a material revenue engine, while Rooms, F&B and Recovery continue to grow from the 2026 run-rate.</div></div>
 <div class="card span4"><h3>Where the 2027 Growth Comes From</h3><div class="bars" id="growthBars" style="height:180px"></div><div class="months">ROOMS&nbsp;&nbsp; F&B&nbsp;&nbsp; REC.&nbsp;&nbsp; SPA&nbsp;&nbsp; ANC.</div><div class="mini" style="margin-top:8px">2027 budget revenue by business line. Spa is the transformation-driven growth engine.</div></div>
 <div class="card span7"><h3>2027 Monthly Budget Target</h3><table><tr><th>Month</th><th>Revenue</th><th>Dept. Costs</th><th>Payroll</th><th>Other Opex</th><th>GOP</th><th>Margin</th></tr>
 <tr><td>Jan</td><td>1.067B</td><td>222.95M</td><td>235.85M</td><td>222.94M</td><td>385.82M</td><td>36.1%</td></tr>
@@ -140,7 +109,7 @@ table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:9px 7px;b
 <tr><td><b>FY2027</b></td><td><b>14.164B</b></td><td><b>3.216B</b></td><td><b>2.830B</b></td><td><b>2.675B</b></td><td class="pos"><b>5.443B</b></td><td class="pos"><b>38.4%</b></td></tr>
 </table><div class="comment"><strong>OWNER USE</strong><br>This table should become the main monthly budget control. Each month can be drilled into by revenue stream and expense line without opening the Excel budget.</div></div>
 <div class="card span5"><h3>2027 Budget Narrative</h3><p class="sectionnote"><b>Revenue:</b> IDR 14.16B target, driven by Rooms 63.3%, F&B 19.3%, Recovery 5.8%, Spa 8.6% and Ancillary 2.9%.</p><p class="sectionnote"><b>Cost:</b> Departmental costs are IDR 3.216B, payroll IDR 2.830B and controlled A&G/S&M/POMEC expenses IDR 2.675B.</p><p class="sectionnote"><b>Business plan:</b> the budget is deliberately linked to operational drivers, not just a top-down revenue number.</p><div class="comment"><strong>IMPORTANT</strong><br>The Spa growth assumption is the largest strategic dependency in the budget. It should be tested separately in the Transformation case before final approval.</div></div>
-</section>
+</div></section>
 
 
 <section class="page" id="businessplan">
@@ -189,41 +158,19 @@ table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:9px 7px;b
 <p class="sectionnote">The original 2026 plan explicitly emphasized recovery, community, experience-led stays, wellness dining, direct booking, lean multi-role staffing, and KPI measurement. Those principles should remain visible in the 2027 dashboard rather than disappear into a financial spreadsheet.</p>
 </div>
 </div>
-
-<div class="card span6">
-<h3>SWOT Analysis — 2027</h3>
-<p class="sectionnote">Editable management view. Use this to keep the strategic SWOT aligned with the operating plan rather than treating it as a static presentation slide.</p>
-<div class="swot-grid">
-  <div class="swot-box"><div class="swot-title">Strengths</div><textarea class="editable strategic-edit" data-key="swot_strengths">Recovery-led positioning
-12-room personalized operation
-Strong Bingin / Uluwatu lifestyle location
-Integrated hotel + recovery + wellness proposition</textarea></div>
-  <div class="swot-box"><div class="swot-title">Weaknesses</div><textarea class="editable strategic-edit" data-key="swot_weaknesses">Small room inventory limits room revenue scale
-Lean team creates dependency on key people
-Payroll structure needs review
-Limited restaurant capacity / positioning</textarea></div>
-  <div class="swot-box"><div class="swot-title">Opportunities</div><textarea class="editable strategic-edit" data-key="swot_opportunities">Spa as new revenue engine
-Increase direct booking contribution
-Recovery memberships and partnerships
-Lifestyle restaurant repositioning
-B2B villa / community partnerships</textarea></div>
-  <div class="swot-box"><div class="swot-title">Threats</div><textarea class="editable strategic-edit" data-key="swot_threats">Bingin competitive supply growth
-OTA discount pressure and commission cost
-Wage inflation
-Construction / access / local disruption
-New wellness competitors</textarea></div>
-</div>
-<div class="edit-actions"><button class="save-local" onclick="saveStrategicInputs()">Save SWOT</button><span id="strategicSaveStatus" class="save-status"></span></div>
-</div>
-
-<div class="card span12">
-<h3>Strategic Management Note</h3>
-<textarea class="editable strategic-edit full-edit" data-key="strategic_note">The 2027 plan should be tested against both internal operating drivers and the internal operating drivers and strategic market assumptions. The SWOT should be updated when material business conditions change.</textarea>
-</div>
-</div>
 </section>
 
-<section class="page" id="monthly"><div class="hero"><h2>Monthly Budget & Cost Control</h2><p>Owner drill-down from the 2027 budget workbook: monthly target revenue, departmental costs, payroll, overheads and GOP. The detailed expense lines are shown below from the 2027 department expense control sheet.</p></div>
+<section class="page" id="monthly">
+<div class="live-driver-panel">
+  <div class="live-panel-head"><div><div class="eyebrow">LIVE CONTROL</div><h3>Annual P&L Drivers</h3></div><span class="edit-badge">Calculated from live inputs</span></div>
+  <div class="driver-result-grid">
+    <div><span>Rooms</span><strong id="annual-room-revenue">—</strong></div>
+    <div><span>F&B</span><strong id="annual-fb-revenue">—</strong></div>
+    <div><span>Recovery</span><strong id="annual-recovery-revenue">—</strong></div>
+    <div><span>Spa</span><strong id="annual-spa-revenue">—</strong></div>
+    <div><span>Total Revenue</span><strong id="annual-total-revenue">—</strong></div>
+  </div>
+</div><div class="hero"><h2>Monthly Budget & Cost Control</h2><p>Owner drill-down from the 2027 budget workbook: monthly target revenue, departmental costs, payroll, overheads and GOP. The detailed expense lines are shown below from the 2027 department expense control sheet.</p></div>
 <div class="kpis"><div class="kpi"><div class="klabel">FY REVENUE</div><div class="kvalue">14.164B</div><div class="kmeta">IDR budget</div></div><div class="kpi"><div class="klabel">DEPT. COST</div><div class="kvalue">3.216B</div><div class="kmeta">IDR annual</div></div><div class="kpi"><div class="klabel">PAYROLL</div><div class="kvalue">2.830B</div><div class="kmeta">IDR annual</div></div><div class="kpi"><div class="klabel">A&G / S&M / POMEC</div><div class="kvalue">2.675B</div><div class="kmeta">IDR annual</div></div><div class="kpi"><div class="klabel">GOP</div><div class="kvalue">5.443B</div><div class="kmeta">IDR annual</div></div><div class="kpi"><div class="klabel">GOP MARGIN</div><div class="kvalue">38.4%</div><div class="kmeta">budget target</div></div></div>
 <div class="grid"><div class="card span12"><h3>Monthly Revenue / Cost / GOP</h3><table><tr><th>Month</th><th>Revenue</th><th>Dept Costs</th><th>Payroll</th><th>A&G/S&M/POMEC</th><th>GOP</th><th>GOP %</th></tr>
 <tr><td>Jan</td><td>1.067B</td><td>222.95M</td><td>235.85M</td><td>222.94M</td><td>385.82M</td><td>36.1%</td></tr><tr><td>Feb</td><td>989.73M</td><td>215.49M</td><td>235.85M</td><td>222.94M</td><td>315.45M</td><td>31.9%</td></tr><tr><td>Mar</td><td>1.071B</td><td>223.66M</td><td>235.85M</td><td>222.94M</td><td>388.16M</td><td>36.3%</td></tr><tr><td>Apr</td><td>1.217B</td><td>285.79M</td><td>235.85M</td><td>222.94M</td><td>472.12M</td><td>38.8%</td></tr><tr><td>May</td><td>1.239B</td><td>287.13M</td><td>235.85M</td><td>222.94M</td><td>492.73M</td><td>39.8%</td></tr><tr><td>Jun</td><td>1.201B</td><td>281.55M</td><td>235.85M</td><td>222.94M</td><td>460.76M</td><td>38.4%</td></tr><tr><td>Jul</td><td>1.237B</td><td>287.14M</td><td>235.85M</td><td>222.94M</td><td>490.66M</td><td>39.7%</td></tr><tr><td>Aug</td><td>1.239B</td><td>288.17M</td><td>235.85M</td><td>222.94M</td><td>491.93M</td><td>39.7%</td></tr><tr><td>Sep</td><td>1.210B</td><td>284.57M</td><td>235.85M</td><td>222.94M</td><td>466.43M</td><td>38.6%</td></tr><tr><td>Oct</td><td>1.238B</td><td>288.36M</td><td>235.85M</td><td>222.94M</td><td>491.16M</td><td>39.7%</td></tr><tr><td>Nov</td><td>1.214B</td><td>274.02M</td><td>235.85M</td><td>222.94M</td><td>480.86M</td><td>39.6%</td></tr><tr><td>Dec</td><td>1.243B</td><td>276.79M</td><td>235.85M</td><td>222.94M</td><td>507.19M</td><td>40.8%</td></tr>
@@ -231,71 +178,72 @@ New wellness competitors</textarea></div>
 <div class="card span12"><h3>Detailed Expense Budget — Annual Control Layer</h3><table><tr><th>Department</th><th>Expense Line</th><th>Annual Budget</th><th>Budget Logic / Driver</th></tr>
 <tr><td>A&G</td><td>Licenses & Permits</td><td>548.70M</td><td>annual contract / statutory</td></tr><tr><td>A&G</td><td>Property - Building Lease</td><td>106.00M</td><td>+6% escalation</td></tr><tr><td>A&G</td><td>Consultant & Professional Fee</td><td>156.88M</td><td>+6% escalation</td></tr><tr><td>A&G</td><td>Computer Software & Subscriptions</td><td>103.79M</td><td>+6% escalation</td></tr><tr><td>A&G</td><td>Building Insurance</td><td>58.90M</td><td>+6% escalation</td></tr><tr><td>A&G</td><td>Credit Card Commission</td><td>141.64M</td><td>1.0% of total revenue</td></tr><tr><td>Operations</td><td>Cleaning Supplies</td><td>41.18M</td><td>2026 run-rate + 6%</td></tr><tr><td>Operations</td><td>OTA Fee</td><td>0</td><td>Sensitive to direct-booking mix; currently not loaded</td></tr><tr><td>Operations</td><td>Laundry</td><td>186.81M</td><td>2026 run-rate + 6%</td></tr><tr><td>S&M</td><td>Advertising & Sponsorship</td><td>235.28M</td><td>+20% strategic push</td></tr><tr><td>S&M</td><td>Consultant Fees</td><td>292.74M</td><td>+6%; review RCG economics</td></tr><tr><td>S&M</td><td>Website</td><td>32.95M</td><td>+6% escalation</td></tr><tr><td>R&M</td><td>R&M - IT</td><td>74.54M</td><td>+6% escalation</td></tr><tr><td>R&M</td><td>R&M - Plant & Equipment</td><td>92.40M</td><td>+10%; Spa increases equipment needs</td></tr><tr><td>Utilities</td><td>Electricity</td><td>342.08M</td><td>+10% planning uplift</td></tr><tr><td>Utilities</td><td>Water Supplies</td><td>114.57M</td><td>+8% planning uplift</td></tr><tr><td>Utilities</td><td>Internet</td><td>81.61M</td><td>+6% escalation</td></tr><tr><td>Utilities</td><td>Pest Control</td><td>21.62M</td><td>+6% escalation</td></tr><tr><td>Utilities</td><td>Fuel & Gas</td><td>43.55M</td><td>+8% planning uplift</td></tr><tr><td><b>Total Controlled Expenses</b></td><td></td><td><b>2.675B</b></td><td>2027 control layer</td></tr></table></div>
 <div class="card span12"><div class="comment"><strong>NEXT BUILD STEP</strong><br>In the final Google Sheets model, these annual expense lines should also receive Jan-Dec monthly drivers so the dashboard can answer: “Why is March higher than February?” and allow actual-vs-budget tracking by account code.</div></div></div></section>
-<section class="page" id="rooms"><div class="hero"><h2>Rooms & Revenue</h2><p>2027 room strategy: protect rate quality while maintaining a healthy occupancy target and improving direct contribution.</p></div>
+<section class="page" id="rooms">
+<div class="live-driver-panel">
+  <div class="live-panel-head"><div><div class="eyebrow">LIVE INPUTS</div><h3>Rooms Revenue Drivers</h3></div><span class="edit-badge">Editable in Edit Mode</span></div>
+  <div class="driver-grid">
+    <label>Room Inventory<input data-key="rooms_inventory" type="number" step="1"></label>
+    <label>Occupancy %<input data-key="occupancy" type="number" step="0.1"></label>
+    <label>ADR (IDR)<input data-key="adr" type="number" step="1000"></label>
+  </div>
+  <div class="driver-result"><span>Calculated Room Revenue</span><strong id="calc-room-revenue">—</strong></div>
+</div><div class="hero"><h2>Rooms & Revenue</h2><p>2027 room strategy: protect rate quality while maintaining a healthy occupancy target and improving direct contribution.</p></div>
 <div class="kpis"><div class="kpi"><div class="klabel">ROOM INVENTORY</div><div class="kvalue">12</div><div class="kmeta">rooms</div></div><div class="kpi"><div class="klabel">AVAILABLE RN</div><div class="kvalue">4,380</div><div class="kmeta">365 × 12</div></div><div class="kpi"><div class="klabel">OCCUPANCY</div><div class="kvalue">87.0%</div><div class="kmeta">planning target</div></div><div class="kpi"><div class="klabel">ADR</div><div class="kvalue">2.353M</div><div class="kmeta">IDR</div></div><div class="kpi"><div class="klabel">REVPAR</div><div class="kvalue">2.047M</div><div class="kmeta">IDR</div></div><div class="kpi"><div class="klabel">DIRECT FOCUS</div><div class="kvalue">↑</div><div class="kmeta">rate quality</div></div></div>
 <div class="grid"><div class="card span7"><h3>Revenue Distribution — Budget Logic</h3><table><tr><th>Revenue Driver</th><th>2027 Planning Role</th><th>Management Focus</th></tr><tr><td>Room Nights</td><td>Occupancy × inventory</td><td>Demand / pace</td></tr><tr><td>ADR</td><td>Rate positioning</td><td>Protect rate</td></tr><tr><td>RevPAR</td><td>Occupancy × ADR</td><td>Core KPI</td></tr><tr><td>OTA</td><td>Rate waterfall</td><td>Net ADR</td></tr><tr><td>Direct</td><td>Campaign + value</td><td>Contribution</td></tr></table><div class="comment"><strong>BUSINESS PLAN</strong><br>Use dynamic BAR management and tactical promotions during lower-demand periods rather than relying on blanket discounting.</div></div>
 <div class="card span5"><h3>Rooms Management Commentary</h3><div class="callout"><h3>What we are trying to achieve</h3>Maintain approximately 87% occupancy without sacrificing ADR. The target is deliberately managed through rate quality, channel economics and demand periods — not occupancy alone.</div><div class="comment"><strong>OWNER QUESTION</strong><br>Why 87%? The final version will show the demand assumptions, historical run-rate and downside case behind the target.</div></div></div></section>
 
-<section class="page" id="restaurant"><div class="hero"><h2>Restaurant / F&B</h2><p>Driver-based budget: covers × average spend by meal period + other revenue, flowing into the F&B P&L.</p></div>
+<section class="page" id="restaurant">
+<div class="live-driver-panel">
+  <div class="live-panel-head"><div><div class="eyebrow">LIVE INPUTS</div><h3>F&B Revenue Drivers</h3></div><span class="edit-badge">Editable in Edit Mode</span></div>
+  <div class="driver-grid">
+    <label>Breakfast Spend<input data-key="breakfast_spend" type="number" step="1000"></label>
+    <label>Breakfast Capture %<input data-key="breakfast_capture" type="number" step="0.1"></label>
+    <label>Lunch Spend<input data-key="lunch_spend" type="number" step="1000"></label>
+    <label>Lunch Covers / Month<input data-key="lunch_covers" type="number" step="1"></label>
+    <label>Dinner Spend<input data-key="dinner_spend" type="number" step="1000"></label>
+    <label>Dinner Covers / Month<input data-key="dinner_covers" type="number" step="1"></label>
+    <label>Non-Guest Spend<input data-key="non_guest_spend" type="number" step="1000"></label>
+    <label>Non-Guest Covers / Month<input data-key="non_guest_covers" type="number" step="1"></label>
+  </div>
+  <div class="driver-result"><span>Calculated F&B Revenue</span><strong id="calc-fb-revenue">—</strong></div>
+</div><div class="hero"><h2>Restaurant / F&B</h2><p>Driver-based budget: covers × average spend by meal period + other revenue, flowing into the F&B P&L.</p></div>
 <div class="kpis"><div class="kpi"><div class="klabel">BREAKFAST SPEND</div><div class="kvalue">150K</div><div class="kmeta">IDR / cover</div></div><div class="kpi"><div class="klabel">LUNCH SPEND</div><div class="kvalue">180K</div><div class="kmeta">IDR / cover</div></div><div class="kpi"><div class="klabel">DINNER SPEND</div><div class="kvalue">220K</div><div class="kmeta">IDR / cover</div></div><div class="kpi"><div class="klabel">LUNCH COVERS</div><div class="kvalue">300</div><div class="kmeta">monthly planning input</div></div><div class="kpi"><div class="klabel">DINNER COVERS</div><div class="kvalue">300</div><div class="kmeta">monthly planning input</div></div><div class="kpi"><div class="klabel">NON-GUEST COVERS</div><div class="kvalue">200</div><div class="kmeta">monthly planning input</div></div></div>
 <div class="grid"><div class="card span7"><h3>F&B Driver Engine</h3><table><tr><th>Driver</th><th>Planning Input</th><th>Formula</th></tr><tr><td>Breakfast</td><td>70% guest capture</td><td>Occupied guests × capture × spend</td></tr><tr><td>Lunch</td><td>300 covers / month</td><td>Covers × IDR 180K</td></tr><tr><td>Dinner</td><td>300 covers / month</td><td>Covers × IDR 220K</td></tr><tr><td>Non-guest</td><td>200 covers / month</td><td>Covers × IDR 200K</td></tr></table><div class="comment"><strong>BUSINESS PLAN</strong><br>The final budget should explain not only the revenue target, but the number of guests/covers and average spend required to deliver it.</div></div>
 <div class="card span5"><h3>Restaurant Transformation</h3><p class="sectionnote">Current concept is to move the restaurant operation into the current lobby lounge while converting the current restaurant footprint toward Spa.</p><span class="tag warn">DECISION REQUIRED</span><div class="comment"><strong>KEY RISK</strong><br>Q1 disruption and relocation costs need to be tested against the revenue benefit before final approval.</div></div></div></section>
 
-<section class="page" id="recovery"><div class="hero"><h2>Recovery</h2><p>Commercial plan for Day Pass, packages, memberships, partnerships and wellness experiences.</p></div>
+<section class="page" id="recovery">
+<div class="live-driver-panel">
+  <div class="live-panel-head"><div><div class="eyebrow">LIVE INPUTS</div><h3>Recovery Revenue Drivers</h3></div><span class="edit-badge">Editable in Edit Mode</span></div>
+  <div class="driver-grid">
+    <label>Day Pass Visitors / Month<input data-key="recovery_visitors" type="number" step="1"></label>
+    <label>Day Pass Price (IDR)<input data-key="recovery_daypass_price" type="number" step="1000"></label>
+    <label>Membership / Package (IDR M)<input data-key="recovery_membership_m" type="number" step="0.1"></label>
+    <label>Other Recovery (IDR M)<input data-key="recovery_other_m" type="number" step="0.1"></label>
+  </div>
+  <div class="driver-result"><span>Calculated Recovery Revenue</span><strong id="calc-recovery-revenue">—</strong></div>
+</div><div class="hero"><h2>Recovery</h2><p>Commercial plan for Day Pass, packages, memberships, partnerships and wellness experiences.</p></div>
 <div class="kpis"><div class="kpi"><div class="klabel">DAY PASS</div><div class="kvalue">350K</div><div class="kmeta">IDR / visitor</div></div><div class="kpi"><div class="klabel">DAY PASS VISITORS</div><div class="kvalue">140</div><div class="kmeta">monthly input</div></div><div class="kpi"><div class="klabel">MEMBERSHIP / PACKAGE</div><div class="kvalue">15M</div><div class="kmeta">IDR / month</div></div><div class="kpi"><div class="klabel">OTHER RECOVERY</div><div class="kvalue">5M</div><div class="kmeta">IDR / month</div></div><div class="kpi"><div class="klabel">2027 TARGET</div><div class="kvalue">+18%</div><div class="kmeta">growth planning input</div></div><div class="kpi"><div class="klabel">FOCUS</div><div class="kvalue">Mix</div><div class="kmeta">visitor + recurring</div></div></div>
 <div class="grid"><div class="card span7"><h3>Recovery Revenue Plan</h3><table><tr><th>Product</th><th>Driver</th><th>Management Focus</th></tr><tr><td>Day Pass</td><td>Visitors × IDR 350K</td><td>Volume</td></tr><tr><td>3 / 5 Day</td><td>Package sales</td><td>Conversion</td></tr><tr><td>Monthly</td><td>Recurring membership</td><td>Retention</td></tr><tr><td>Partnerships</td><td>Partner referrals</td><td>Distribution</td></tr></table><div class="comment"><strong>BUSINESS PLAN</strong><br>Shift the mix from purely transactional day-pass demand toward repeat visits, memberships and strategic partnerships.</div></div>
 <div class="card span5"><h3>Management View</h3><div class="callout"><h3>Commercial question</h3>How much of the recovery revenue target comes from volume, and how much from recurring membership/package revenue?</div></div></div></section>
 
-<section class="page" id="spa"><div class="hero"><h2>Spa Business Plan</h2><p>The current restaurant footprint is planned for potential Spa conversion. This page is designed to make the investment case visible beside the operating assumptions.</p></div>
+<section class="page" id="spa">
+<div class="live-driver-panel">
+  <div class="live-panel-head"><div><div class="eyebrow">LIVE INPUTS</div><h3>Spa Revenue Capacity Drivers</h3></div><span class="edit-badge">Editable in Edit Mode</span></div>
+  <div class="driver-grid">
+    <label>Treatment Rooms<input data-key="spa_rooms" type="number" step="1"></label>
+    <label>Operating Hours / Day<input data-key="spa_hours" type="number" step="0.5"></label>
+    <label>Operating Days / Month<input data-key="spa_days" type="number" step="1"></label>
+    <label>Utilisation %<input data-key="spa_utilisation" type="number" step="0.1"></label>
+    <label>Avg Treatment (IDR)<input data-key="spa_avg_treatment" type="number" step="1000"></label>
+    <label>Launch Month<input data-key="spa_launch_month" type="text"></label>
+  </div>
+  <div class="driver-result"><span>Capacity-model annual Spa Revenue</span><strong id="calc-spa-revenue">—</strong></div>
+</div><div class="hero"><h2>Spa Business Plan</h2><p>The current restaurant footprint is planned for potential Spa conversion. This page is designed to make the investment case visible beside the operating assumptions.</p></div>
 <div class="kpis"><div class="kpi"><div class="klabel">TREATMENT ROOMS</div><div class="kvalue">2</div><div class="kmeta">at launch</div></div><div class="kpi"><div class="klabel">OPERATING HOURS</div><div class="kvalue">8</div><div class="kmeta">hours / day</div></div><div class="kpi"><div class="klabel">UTILISATION</div><div class="kvalue">45%</div><div class="kmeta">planning target</div></div><div class="kpi"><div class="klabel">AVG TREATMENT</div><div class="kvalue">650K</div><div class="kmeta">IDR / treatment</div></div><div class="kpi"><div class="klabel">OPERATING DAYS</div><div class="kvalue">26</div><div class="kmeta">days / month</div></div><div class="kpi"><div class="klabel">PLANNING CAPEX</div><div class="kvalue">1.50B</div><div class="kmeta">IDR placeholder</div></div></div>
 <div class="grid"><div class="card span7"><h3>Capacity Logic</h3><table><tr><th>Driver</th><th>Input</th><th>Formula</th></tr><tr><td>Treatment rooms</td><td>2</td><td>Rooms × hours × days</td></tr><tr><td>Utilisation</td><td>45%</td><td>Capacity × utilisation</td></tr><tr><td>Average ticket</td><td>IDR 650K</td><td>Treatments × avg spend</td></tr><tr><td>Launch</td><td>April</td><td>Q1 = pre-launch / setup</td></tr></table><div class="comment"><strong>OWNER DECISION</strong><br>Do not approve the Spa business case from revenue alone. Validate treatment demand, staffing, room productivity, CAPEX quotations and payback.</div></div>
 <div class="card span5"><h3>Investment Case</h3><table><tr><td>Spa CAPEX</td><td>IDR 1.50B</td></tr><tr><td>Restaurant relocation</td><td>IDR 300M</td></tr><tr><td>Other transformation</td><td>IDR 200M</td></tr><tr><td><b>Total planning CAPEX</b></td><td><b>IDR 2.00B</b></td></tr></table><span class="tag warn">PLANNING PLACEHOLDER</span></div></div></section>
 
 <section class="page" id="manning"><div class="hero"><h2>Manning & Payroll</h2><p>People plan is modelled by wage pressure, existing above-minimum salaries, management/specialist roles and new Spa manpower — not by one blanket uplift.</p></div>
-<div class="card" style="margin-bottom:14px">
-<h3>2027 Proposed Operating Structure — Working Draft</h3>
-<p class="sectionnote">This is a management design tool, not the final HR structure. The objective is to test whether every leadership/headcount cost is justified by the 12-room operating model, revenue contribution and workload.</p>
-<div class="orgchart">
-<div class="orgnode gm"><b>GENERAL MANAGER</b><span>Overall P&L · Strategy · Owner reporting</span></div>
-<div class="orgline"></div>
-<div class="orggrid">
-<div class="orgnode"><b>ROOMS / GUEST EXPERIENCE</b><span>FO · Reservations · Guest Experience<br><em>Strengthen FO coverage; no dedicated Security FTE proposed</em></span></div>
-<div class="orgnode"><b>F&B / LIFESTYLE RESTAURANT</b><span>Restaurant + Café · Service · Kitchen<br><em>Productivity tied to covers and contribution</em></span></div>
-<div class="orgnode"><b>RECOVERY + SPA</b><span>Recovery · Spa · Membership · Wellness<br><em>New Spa manpower only when capacity/revenue justifies it</em></span></div>
-<div class="orgnode"><b>ENGINEERING + HOUSEKEEPING</b><span>Maintenance · Rooms cleanliness · Laundry<br><em>Lean multi-role structure</em></span></div>
-<div class="orgnode"><b>FINANCE + ADMIN</b><span>Accounting · Controls · Payroll administration</span></div>
-<div class="orgnode"><b>PEOPLE / ADMIN FUNCTION</b><span>Training · Recruitment · Employee relations · Compliance<br><em>Review whether a standalone HRM title is required for this property size</em></span></div>
-</div>
-</div>
-</div>
-<div class="grid">
-<div class="card span7">
-<h3>Manning Review — 2027 Management Questions</h3>
-<table><tr><th>Area</th><th>Initial direction</th><th>Management question</th></tr>
-<tr><td>Security</td><td>Do not budget a dedicated Security FTE initially</td><td>Can access/security coverage be handled through SOP, CCTV, vendor/on-call support?</td></tr>
-<tr><td>Daily Workers</td><td>No routine daily-worker payroll in Q1</td><td>Use flex labour only when occupancy, events or operational peaks justify it.</td></tr>
-<tr><td>HRM</td><td>Review dedicated HRM requirement</td><td>For a 12-room property, can people administration, training and compliance be redistributed without reducing control?</td></tr>
-<tr><td>Head of Department payroll</td><td>Benchmark role-by-role</td><td>Is each Head's salary aligned with scope, team size, revenue ownership and workload?</td></tr>
-<tr><td>Existing HR role</td><td>Consider role redesign</td><td>Can the current HRM/HR resource take a broader People + Training + Admin role instead of adding another layer?</td></tr>
-<tr><td>FO</td><td>Potential priority for manpower</td><td>Does stronger FO coverage improve guest experience, direct conversion, reservations and operational control?</td></tr>
-</table>
-<div class="comment" data-comment-key="manning-review"><strong>MANAGEMENT DIRECTION</strong><br>The 2027 review should not start with “how many people do we need?” It should start with “what work must be done, what revenue/service does it protect, and what is the most efficient way to cover it?”</div>
-</div>
-<div class="card span5">
-<h3>Role & Payroll Review</h3>
-<p class="sectionnote">Use the table below as the next working step. We can populate actual 2026 salary, proposed 2027 salary, workload and recommendation for every Head / key role.</p>
-<table><tr><th>Role</th><th>Current</th><th>2027 Action</th></tr>
-<tr><td>GM</td><td>Existing</td><td>Retain</td></tr>
-<tr><td>FO / Guest Experience</td><td>Review</td><td>Strengthen if justified</td></tr>
-<tr><td>F&B</td><td>Existing</td><td>Align to new restaurant model</td></tr>
-<tr><td>Recovery</td><td>Existing</td><td>Protect revenue ownership</td></tr>
-<tr><td>HR / People</td><td>Existing</td><td>Redesign role / scope</td></tr>
-<tr><td>Engineering / HK</td><td>Existing</td><td>Keep lean</td></tr>
-<tr><td>Security</td><td>—</td><td>No dedicated FTE initially</td></tr>
-</table>
-</div>
-</div>
-
 <div class="kpis"><div class="kpi"><div class="klabel">2026 UMK BADUNG</div><div class="kvalue">3.791M</div><div class="kmeta">IDR / month</div></div><div class="kpi"><div class="klabel">2027 PLANNING INPUT</div><div class="kvalue">4.559M</div><div class="kmeta">IDR / month · verify final SK</div></div><div class="kpi"><div class="klabel">GENERAL ESCALATION</div><div class="kvalue">6%</div><div class="kmeta">planning input</div></div><div class="kpi"><div class="klabel">MODEL RULE</div><div class="kvalue">4-tier</div><div class="kmeta">labour segmentation</div></div><div class="kpi"><div class="klabel">SPA NEW FTE</div><div class="kvalue">TBD</div><div class="kmeta">capacity-driven</div></div><div class="kpi"><div class="klabel">CONTROL</div><div class="kvalue">%</div><div class="kmeta">payroll / revenue</div></div></div>
 <div class="grid"><div class="card span7"><h3>Payroll Planning Categories</h3><table><tr><th>Category</th><th>Budget Treatment</th><th>Comment</th></tr><tr><td>Minimum-wage affected</td><td>Legal / planning rate</td><td>Verify final SK</td></tr><tr><td>Above-minimum existing</td><td>Role-specific adjustment</td><td>No blanket uplift</td></tr><tr><td>Management / specialist</td><td>Market / retention</td><td>Case-by-case</td></tr><tr><td>New positions</td><td>Driver-based</td><td>Only where justified</td></tr></table><div class="comment"><strong>MANAGEMENT RULE</strong><br>Do not apply a blanket 42% payroll uplift. Separate operational wage pressure, management/specialist adjustments and new Spa manpower.</div></div>
 <div class="card span5"><h3>Owner Decision</h3><div class="callout"><h3>Productivity before headcount</h3>Every new FTE should have a clear operational driver, expected productivity and revenue / service rationale.</div></div></div></section>
@@ -320,13 +268,13 @@ New wellness competitors</textarea></div>
 
 <section class="page" id="risks"><div class="hero"><h2>Assumptions & Risks</h2><p>The owner should be able to see what the budget depends on and which assumptions still require validation.</p></div>
 <div class="grid"><div class="card span7"><h3>Key 2027 Assumptions</h3>
-<div class="assumption"><span>Occupancy target</span><input class="input" value="87.0%"><span class="mini">editable</span></div>
-<div class="assumption"><span>ADR growth vs 2026 run-rate</span><input class="input" value="6.5%"><span class="mini">editable</span></div>
-<div class="assumption"><span>General cost escalation</span><input class="input" value="6.0%"><span class="mini">editable</span></div>
-<div class="assumption"><span>Recovery growth target</span><input class="input" value="18.0%"><span class="mini">editable</span></div>
-<div class="assumption"><span>Spa utilisation</span><input class="input" value="45.0%"><span class="mini">editable</span></div>
-<div class="assumption"><span>Restaurant relocation month</span><input class="input" value="April"><span class="mini">editable</span></div>
-<div class="assumption"><span>Spa launch month</span><input class="input" value="April"><span class="mini">editable</span></div>
+<div class="assumption"><span>Occupancy target</span><input class="input" id="input-occupancy" value="87.0%"><span class="mini">editable</span></div>
+<div class="assumption"><span>ADR growth vs 2026 run-rate</span><input class="input" id="input-adr_growth" value="6.5%"><span class="mini">editable</span></div>
+<div class="assumption"><span>General cost escalation</span><input class="input" id="input-cost_escalation" value="6.0%"><span class="mini">editable</span></div>
+<div class="assumption"><span>Recovery growth target</span><input class="input" id="input-recovery_growth" value="18.0%"><span class="mini">editable</span></div>
+<div class="assumption"><span>Spa utilisation</span><input class="input" id="input-spa_utilisation" value="45.0%"><span class="mini">editable</span></div>
+<div class="assumption"><span>Restaurant relocation month</span><input class="input" id="input-restaurant_relocation_month" value="April"><span class="mini">editable</span></div>
+<div class="assumption"><span>Spa launch month</span><input class="input" id="input-spa_launch_month" value="April"><span class="mini">editable</span></div>
 </div>
 <div class="card span5"><h3>Risk Register</h3><p><span class="tag danger">HIGH</span> Final 2027 wage rate is a planning input and must be confirmed against the final legal SK.</p><p><span class="tag warn">MEDIUM</span> Spa demand and utilisation assumptions require validation.</p><p><span class="tag warn">MEDIUM</span> Restaurant relocation may disrupt Q1 / early-year revenue.</p><p><span class="tag warn">MEDIUM</span> CAPEX figures are placeholders pending quotations.</p><p><span class="tag">CONTROL</span> Final 2027 budget must reconcile to validated 2026 actuals.</p></div></div></section>
 
@@ -361,111 +309,310 @@ const vals=[52,58,62,66,72,78,88,93,83,79,68,82];
 const bars=document.getElementById('execBars');
 vals.forEach(v=>{let w=document.createElement('div');w.className='bw';w.innerHTML=`<i class="bar" style="height:${v}%"></i><i class="bar2" style="height:${Math.max(18,v-13)}%"></i>`;bars.appendChild(w)});
 setPage('executive');
-
-function saveStrategicInputs(){
- const fields=document.querySelectorAll('.strategic-edit');
- fields.forEach(el=>{const key=el.dataset.key;if(key)localStorage.setItem('mira_'+key,el.value);});
- const status=document.getElementById('strategicSaveStatus'); if(status){status.textContent='Saved locally';setTimeout(()=>status.textContent='',1800);}
-}
-function loadStrategicInputs(){
- const fields=document.querySelectorAll('.strategic-edit');
- fields.forEach(el=>{const key=el.dataset.key;const saved=localStorage.getItem('mira_'+key);if(key && saved!==null)el.value=saved;});
-}
-document.addEventListener('DOMContentLoaded',()=>{loadStrategicInputs();});
-
 </script>
 
-<script id="management-engine-js">
-function calculateGopRecommendation(){
-  const target = parseFloat(document.getElementById('ownerGopTarget')?.value || 40);
-  const current = parseFloat(document.getElementById('modelGopMargin')?.value || 38.4);
-  const gap = target-current;
-  const gapEl = document.getElementById('gopGap');
-  if(gapEl) gapEl.value = gap.toFixed(1);
-  const box = document.getElementById('gopRecommendation');
-  if(!box) return;
-  if(gap <= 0){
-    box.innerHTML = '<div class="status">TARGET ACHIEVED</div><h3>GOP target is already met</h3><p>The current model is at or above the owner target. Protect margin discipline before adding further revenue pressure.</p><div class="decision"><b>Recommendation:</b> Keep the current plan as Base Case and focus on execution, rate integrity and cost control.</div>';
-  } else if(gap <= 1.5){
-    box.innerHTML = '<div class="status">CLOSE THE GAP</div><h3>Owner target is within reach</h3><p>The model is '+gap.toFixed(1)+' pts below the owner GOP target. A focused improvement plan is preferable to a broad cost-cutting exercise.</p><div class="decision"><b>Recommendation:</b> Push ADR / direct mix, improve F&B and Recovery contribution, and tighten controllable OPEX. Re-run the model before changing payroll assumptions.</div>';
-  } else if(gap <= 4){
-    box.innerHTML = '<div class="status">MANAGEMENT ACTION REQUIRED</div><h3>GOP target requires structural improvement</h3><p>The model is '+gap.toFixed(1)+' pts below the owner target. Revenue growth alone may not be sufficient.</p><div class="decision"><b>Recommendation:</b> Test a combined scenario: stronger Rooms yield + higher F&B / Recovery contribution + selected OPEX reductions. Protect guest-facing quality and avoid blanket payroll cuts.</div>';
-  } else {
-    box.innerHTML = '<div class="status">REBUILD THE PLAN</div><h3>Owner target is materially above the current model</h3><p>The gap is '+gap.toFixed(1)+' pts. The budget should not simply be forced to the target; identify the operational drivers that can credibly bridge it.</p><div class="decision"><b>Recommendation:</b> Open Scenario Lab and model three levers separately: revenue uplift, departmental margin improvement and controllable overhead reduction. Only commit changes supported by operational capacity.</div>';
+<script id="live-data-layer">
+/*
+  MIRA 2027 LIVE DATA LAYER
+  Frontend -> Supabase -> calculated outputs.
+  If Supabase is not configured yet, the app runs in local demo mode and
+  keeps edits in localStorage so the UI can still be tested safely.
+*/
+const MIRA_CONFIG = window.MIRA_CONFIG || {
+  SUPABASE_URL: "",
+  SUPABASE_PUBLISHABLE_KEY: ""
+};
+
+const DEFAULT_INPUTS = {
+  rooms_inventory: 12,
+  occupancy: 87,
+  adr: 2353000,
+  breakfast_spend: 150000,
+  breakfast_capture: 70,
+  lunch_spend: 180000,
+  lunch_covers: 300,
+  dinner_spend: 220000,
+  dinner_covers: 300,
+  non_guest_spend: 200000,
+  non_guest_covers: 200,
+  recovery_visitors: 140,
+  recovery_daypass_price: 350000,
+  recovery_membership_m: 15,
+  recovery_other_m: 5,
+  spa_rooms: 2,
+  spa_hours: 8,
+  spa_days: 26,
+  spa_utilisation: 45,
+  spa_avg_treatment: 650000,
+  spa_launch_month: "April",
+  adr_growth: 6.5,
+  cost_escalation: 6,
+  recovery_growth: 18,
+  restaurant_relocation_month: "April"
+};
+
+let LIVE_STATE = {...DEFAULT_INPUTS};
+let ORIGINAL_STATE = {...DEFAULT_INPUTS};
+let EDITING = false;
+
+function money(v){
+  const n=Number(v||0);
+  if(n>=1e9) return `IDR ${(n/1e9).toFixed(2)}B`;
+  if(n>=1e6) return `IDR ${(n/1e6).toFixed(1)}M`;
+  if(n>=1e3) return `IDR ${(n/1e3).toFixed(0)}K`;
+  return `IDR ${Math.round(n).toLocaleString("en-US")}`;
+}
+function pct(v){return `${Number(v||0).toFixed(1)}%`;}
+function num(v){return Number(v||0);}
+
+function calc(){
+  const s=LIVE_STATE;
+  const availableRN=num(s.rooms_inventory)*365;
+  const occupiedRN=availableRN*num(s.occupancy)/100;
+  const roomRevenue=occupiedRN*num(s.adr);
+  const revpar=availableRN?roomRevenue/availableRN:0;
+
+  // F&B: breakfast uses occupied room nights as a proxy for occupied guests.
+  const breakfast=occupiedRN*num(s.breakfast_capture)/100*num(s.breakfast_spend);
+  const lunch=num(s.lunch_covers)*num(s.lunch_spend)*12;
+  const dinner=num(s.dinner_covers)*num(s.dinner_spend)*12;
+  const nonguest=num(s.non_guest_covers)*num(s.non_guest_spend)*12;
+  const fbRevenue=breakfast+lunch+dinner+nonguest;
+
+  const recovery=(num(s.recovery_visitors)*num(s.recovery_daypass_price)+
+    (num(s.recovery_membership_m)+num(s.recovery_other_m))*1e6)*12;
+
+  // Capacity model: 1 treatment slot/hour. This is deliberately explicit
+  // so the assumption can be changed later if actual treatment duration differs.
+  const spaMonths = String(s.spa_launch_month).toLowerCase()==="april" ? 9 : 12;
+  const spaMonthly= num(s.spa_rooms)*num(s.spa_hours)*num(s.spa_days)*
+    num(s.spa_utilisation)/100*num(s.spa_avg_treatment);
+  const spaRevenue=spaMonthly*spaMonths;
+
+  const totalRevenue=roomRevenue+fbRevenue+recovery+spaRevenue;
+  return {availableRN,occupiedRN,roomRevenue,revpar,breakfast,lunch,dinner,nonguest,fbRevenue,recovery,spaMonthly,spaRevenue,totalRevenue};
+}
+
+function setStatus(text, cls=""){
+  const el=document.getElementById("dataStatus"), dot=document.getElementById("statusDot");
+  if(el) el.textContent=text;
+  if(dot) dot.className="status-dot "+cls;
+}
+function updateCalcUI(){
+  const c=calc();
+  const ids={
+    "calc-room-revenue":money(c.roomRevenue),
+    "calc-fb-revenue":money(c.fbRevenue),
+    "calc-recovery-revenue":money(c.recovery),
+    "calc-spa-revenue":money(c.spaRevenue),
+    "annual-room-revenue":money(c.roomRevenue),
+    "annual-fb-revenue":money(c.fbRevenue),
+    "annual-recovery-revenue":money(c.recovery),
+    "annual-spa-revenue":money(c.spaRevenue),
+    "annual-total-revenue":money(c.totalRevenue)
+  };
+  Object.entries(ids).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v;});
+  document.querySelectorAll('[data-live-value]').forEach(el=>{
+    const key=el.dataset.liveValue;
+    if(key==="total_revenue") el.textContent=money(c.totalRevenue);
+    if(key==="room_revenue") el.textContent=money(c.roomRevenue);
+    if(key==="fb_revenue") el.textContent=money(c.fbRevenue);
+    if(key==="recovery_revenue") el.textContent=money(c.recovery);
+    if(key==="spa_revenue") el.textContent=money(c.spaRevenue);
+    if(key==="occupancy") el.textContent=pct(s.occupancy);
+    if(key==="adr") el.textContent=money(s.adr);
+    if(key==="revpar") el.textContent=money(c.revpar);
+  });
+}
+
+function createLiveBindings(){
+  document.querySelectorAll(".live-driver-panel input[data-key]").forEach(inp=>{
+    const key=inp.dataset.key;
+    if(LIVE_STATE[key]!==undefined) inp.value=LIVE_STATE[key];
+    inp.disabled=!EDITING;
+    inp.oninput=()=>{
+      const val=inp.type==="number"?Number(inp.value):inp.value;
+      LIVE_STATE[key]=val;
+      updateCalcUI();
+      refreshExecutiveNumbers();
+    };
+  });
+
+  const assumptionIds=Object.entries(assumption_map_js);
+  assumptionIds.forEach(([key,id])=>{
+    const inp=document.getElementById("input-"+id);
+    if(!inp)return;
+    if(LIVE_STATE[key]!==undefined) inp.value=LIVE_STATE[key] + (["occupancy","adr_growth","cost_escalation","recovery_growth","spa_utilisation"].includes(key)?"%":"");
+    inp.disabled=!EDITING;
+    inp.oninput=()=>{
+      let v=inp.value.replace("%","").trim();
+      LIVE_STATE[key]=["restaurant_relocation_month","spa_launch_month"].includes(key)?v:Number(v);
+      updateCalcUI();
+      refreshExecutiveNumbers();
+    };
+  });
+}
+
+const assumption_map_js={
+  occupancy:"occupancy",
+  adr_growth:"adr_growth",
+  cost_escalation:"cost_escalation",
+  recovery_growth:"recovery_growth",
+  spa_utilisation:"spa_utilisation",
+  restaurant_relocation_month:"restaurant_relocation_month",
+  spa_launch_month:"spa_launch_month"
+};
+
+function refreshExecutiveNumbers(){
+  const c=calc();
+  const cards=[...document.querySelectorAll("#executive .kpi")];
+  const replacements=[
+    ["2027 TOTAL REVENUE",money(c.totalRevenue)],
+    ["2027 OCCUPANCY",pct(LIVE_STATE.occupancy)],
+    ["2027 ADR",money(LIVE_STATE.adr)],
+    ["2027 GOP",money(Math.max(0,c.totalRevenue-6326000000)),],
+  ];
+  cards.forEach(card=>{
+    const label=card.querySelector(".klabel")?.textContent?.trim();
+    const value=card.querySelector(".kvalue");
+    if(!value)return;
+    const hit=replacements.find(x=>x[0]===label);
+    if(hit)value.textContent=hit[1];
+  });
+  // Replace the key P&L values shown in the executive bridge.
+  document.querySelectorAll("#executive td").forEach(td=>{
+    const t=td.textContent.trim();
+    if(t==="IDR 14.16B") td.textContent=money(c.totalRevenue);
+    if(t==="IDR 8.96B") td.textContent=money(c.roomRevenue);
+    if(t==="IDR 2.73B") td.textContent=money(c.fbRevenue);
+    if(t==="IDR 828.0M") td.textContent=money(c.recovery);
+    if(t==="IDR 1.22B") td.textContent=money(c.spaRevenue);
+  });
+}
+
+async function supa(path, options={}){
+  const base=MIRA_CONFIG.SUPABASE_URL;
+  const key=MIRA_CONFIG.SUPABASE_PUBLISHABLE_KEY;
+  if(!base || !key) throw new Error("Supabase is not configured");
+  const res=await fetch(base+"/rest/v1/"+path,{
+    ...options,
+    headers:{
+      apikey:key,
+      Authorization:"Bearer "+key,
+      "Content-Type":"application/json",
+      ...(options.headers||{})
+    }
+  });
+  if(!res.ok) throw new Error(await res.text());
+  const text=await res.text();
+  return text?JSON.parse(text):null;
+}
+
+async function loadFromSupabase(){
+  const rows=await supa("bp_inputs?select=input_key,value,text_value");
+  if(rows?.length){
+    rows.forEach(r=>{
+      LIVE_STATE[r.input_key]=r.text_value!==null && r.text_value!==undefined ? r.text_value : Number(r.value);
+    });
+    ORIGINAL_STATE={...LIVE_STATE};
+    localStorage.setItem("mira2027_inputs",JSON.stringify(LIVE_STATE));
+    setStatus("SUPABASE LIVE","live");
+    return true;
+  }
+  setStatus("SUPABASE CONNECTED · NO INPUTS","warn");
+  return false;
+}
+
+async function saveToSupabase(){
+  const rows=Object.entries(LIVE_STATE).map(([input_key,v])=>({
+    input_key,
+    value:typeof v==="number"?v:null,
+    text_value:typeof v==="string"?v:null,
+    updated_at:new Date().toISOString()
+  }));
+  await supa("bp_inputs?on_conflict=input_key",{
+    method:"POST",
+    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
+    body:JSON.stringify(rows)
+  });
+  await supa("bp_audit_log",{
+    method:"POST",
+    body:JSON.stringify({
+      action:"UPDATE_INPUTS",
+      entity_type:"bp_inputs",
+      summary:"Updated 2027 budget drivers from Command Center"
+    })
+  });
+}
+
+function setEditMode(on){
+  EDITING=on;
+  document.getElementById("editBtn").style.display=on?"none":"inline-block";
+  document.getElementById("saveBtn").style.display=on?"inline-block":"none";
+  document.getElementById("cancelBtn").style.display=on?"inline-block":"none";
+  document.querySelectorAll(".live-driver-panel input").forEach(i=>{
+    i.disabled=!on;
+    i.classList.toggle("editing",on);
+  });
+  Object.values(assumption_map_js).forEach(id=>{
+    const i=document.getElementById("input-"+id);
+    if(i){i.disabled=!on;i.classList.toggle("editing",on);}
+  });
+}
+
+async function saveChanges(){
+  try{
+    setStatus("SAVING…","warn");
+    if(MIRA_CONFIG.SUPABASE_URL && MIRA_CONFIG.SUPABASE_PUBLISHABLE_KEY){
+      await saveToSupabase();
+    }else{
+      localStorage.setItem("mira2027_inputs",JSON.stringify(LIVE_STATE));
+    }
+    ORIGINAL_STATE={...LIVE_STATE};
+    const t=new Date();
+    document.getElementById("saveTime").textContent="Saved "+t.toLocaleTimeString();
+    setStatus(MIRA_CONFIG.SUPABASE_URL?"SUPABASE LIVE":"LOCAL DEMO MODE",MIRA_CONFIG.SUPABASE_URL?"live":"warn");
+    setEditMode(false);
+    refreshExecutiveNumbers();
+    updateCalcUI();
+  }catch(e){
+    console.error(e);
+    setStatus("SAVE FAILED","warn");
+    alert("Save failed. Check Supabase configuration, RLS policies and browser console.");
   }
 }
 
-function savePrototypeDriver(){
-  localStorage.setItem('miraOwnerGopTarget', document.getElementById('ownerGopTarget')?.value || '');
-  calculateGopRecommendation();
-  alert('Prototype saved locally. In the deployed version this will write to Supabase with user + timestamp + change reason.');
+function cancelChanges(){
+  LIVE_STATE={...ORIGINAL_STATE};
+  createLiveBindings();
+  setEditMode(false);
+  updateCalcUI();
+  refreshExecutiveNumbers();
 }
-document.addEventListener('DOMContentLoaded',()=>{
-  const saved=localStorage.getItem('miraOwnerGopTarget');
-  if(saved && document.getElementById('ownerGopTarget')) document.getElementById('ownerGopTarget').value=saved;
-  calculateGopRecommendation();
+
+async function initLive(){
+  try{
+    const local=localStorage.getItem("mira2027_inputs");
+    if(local) LIVE_STATE={...DEFAULT_INPUTS,...JSON.parse(local)};
+    if(MIRA_CONFIG.SUPABASE_URL && MIRA_CONFIG.SUPABASE_PUBLISHABLE_KEY){
+      try{await loadFromSupabase();}catch(e){console.warn("Supabase load failed",e);setStatus("SUPABASE ERROR · LOCAL FALLBACK","warn");}
+    }else{
+      setStatus("LOCAL DEMO MODE","warn");
+    }
+  }finally{
+    createLiveBindings();
+    updateCalcUI();
+    refreshExecutiveNumbers();
+    setEditMode(false);
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("editBtn")?.addEventListener("click",()=>setEditMode(true));
+  document.getElementById("saveBtn")?.addEventListener("click",saveChanges);
+  document.getElementById("cancelBtn")?.addEventListener("click",cancelChanges);
+  initLive();
 });
 </script>
-
-
-<script id="revision-js">
-function fmtB(v){ return 'IDR '+Number(v).toFixed(2)+'B'; }
-function fmtM(v){ return 'IDR '+Number(v).toFixed(3)+'M'; }
-function pct(v){ return Number(v).toFixed(1)+'%'; }
-function updateClosingForecast(){
-  const rev=Number(document.getElementById('cfRevenue')?.value||0);
-  const gop=Number(document.getElementById('cfGopInput')?.value||0);
-  const margin=Number(document.getElementById('cfMargin')?.value||0);
-  const occ=Number(document.getElementById('cfOccInput')?.value||0);
-  const adr=Number(document.getElementById('cfAdrInput')?.value||0);
-  const budgetRev=14.16, budgetGop=5.44, budgetOcc=87, budgetAdr=2.353;
-  const growth=(rev?((budgetRev/rev)-1)*100:0);
-  const gopGrowth=(gop?((budgetGop/gop)-1)*100:0);
-  const occGap=budgetOcc-occ;
-  const adrGrowth=(adr?((budgetAdr/adr)-1)*100:0);
-  const set=(id,val)=>{const e=document.getElementById(id);if(e)e.textContent=val};
-  set('cfRevenueKpi',fmtB(rev));set('cfTotal',fmtB(rev));set('growthKpi',(growth>=0?'+':'')+growth.toFixed(1)+'%');
-  set('revGrowthBridge',(growth>=0?'+':'')+growth.toFixed(1)+'%');set('cfGop',fmtB(gop));
-  set('gopGrowthBridge',(gopGrowth>=0?'+':'')+gopGrowth.toFixed(1)+'%');set('cfOcc',pct(occ));
-  set('occGapBridge',(occGap>=0?'+':'')+occGap.toFixed(1)+' pts');set('cfAdr',fmtM(adr));
-  set('adrGrowthBridge',(adrGrowth>=0?'+':'')+adrGrowth.toFixed(1)+'%');
-  localStorage.setItem('mira2027ClosingForecast',JSON.stringify({rev,gop,margin,occ,adr}));
-}
-function toggleComments(){
-  const btn=document.getElementById('commentToggle');
-  const editing=btn.dataset.editing!=='true';
-  document.querySelectorAll('.comment').forEach((el,i)=>{
-    el.classList.add('comment-editable');
-    el.contentEditable=editing?'true':'false';
-    el.dataset.commentIndex=i;
-  });
-  btn.dataset.editing=editing?'true':'false';
-  btn.textContent=editing?'Save Comments':'Edit Comments';
-  if(!editing){
-    document.querySelectorAll('.comment').forEach(el=>localStorage.setItem('miraComment_'+el.dataset.commentKey,el.innerHTML));
-    alert('Prototype comments saved locally. Final version will save them to Supabase with user + timestamp.');
-  }
-}
-function restoreComments(){
-  document.querySelectorAll('.comment').forEach((el,i)=>{
-    const key=el.dataset.commentKey || ('comment-'+i);
-    el.dataset.commentKey=key;
-    const saved=localStorage.getItem('miraComment_'+key);
-    if(saved) el.innerHTML=saved;
-  });
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  const saved=localStorage.getItem('mira2027ClosingForecast');
-  if(saved){
-    try{
-      const d=JSON.parse(saved);
-      [['cfRevenue','rev'],['cfGopInput','gop'],['cfMargin','margin'],['cfOccInput','occ'],['cfAdrInput','adr']].forEach(([id,k])=>{
-        if(d[k]!=null && document.getElementById(id)) document.getElementById(id).value=d[k];
-      });
-    }catch(e){}
-  }
-  updateClosingForecast(); restoreComments();
-  document.querySelectorAll('.comment').forEach((el,i)=>{if(!el.dataset.commentKey)el.dataset.commentKey='comment-'+i});
-});
-</script>
+ <script src="supabase.js"></script>
 </body></html>
