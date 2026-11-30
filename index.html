@@ -43,9 +43,25 @@ table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:9px 7px;b
 .live-readonly{opacity:.72}.input.saved{border-color:#7ba38f;background:#f3f8f5}
 @media(max-width:1100px){.driver-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-result-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){.live-toolbar{padding:8px 12px}.driver-grid{grid-template-columns:1fr}.driver-result-grid{grid-template-columns:1fr 1fr}.live-status{font-size:8px}}
+
+.auth-overlay{position:fixed;inset:0;background:rgba(23,59,49,.45);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(5px)}
+.auth-card{width:min(390px,calc(100vw - 32px));background:#fff;border-radius:14px;padding:24px;border:1px solid #dfe4df;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.auth-card h2{margin:0 0 6px;font-size:20px}.auth-card p{font-size:10px;color:#718078;line-height:1.6}.auth-card input{width:100%;padding:10px;border:1px solid #d9dfda;border-radius:7px;margin:5px 0 9px}.auth-card button{width:100%;padding:10px;border:0;border-radius:7px;background:#153f34;color:#fff;font-weight:800;cursor:pointer}.auth-msg{font-size:9px;color:#a95d52;margin-top:9px;min-height:14px}
+.comment.editable{outline:2px dashed #8ca89b;background:#fbfdfb;cursor:text}.comment-edit-note{font-size:8px;color:#6d7a73;margin-top:6px}
+.user-chip{font-size:9px;color:#557066;background:#edf4f0;border-radius:999px;padding:6px 9px;display:none}
 </style>
 </head>
 <body>
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <h2>Authorized Edit Access</h2>
+    <p>Sign in with your approved Mira account to edit the 2027 budget, assumptions and management commentary.</p>
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button id="loginBtn" type="button">Sign In</button>
+    <div class="auth-msg" id="loginMsg"></div>
+  </div>
+</div>
 <div class="app">
 <aside class="side">
 <div class="logo">MIRA</div><div class="brand">HOTEL & RECOVERY · BINGIN, BALI</div>
@@ -61,6 +77,9 @@ table{width:100%;border-collapse:collapse;font-size:10px}th,td{padding:9px 7px;b
     <span class="save-time" id="saveTime"></span>
   </div>
   <div class="live-actions">
+    <span class="user-chip" id="userChip"></span>
+    <button class="live-btn secondary" id="loginOpenBtn" type="button">Sign In</button>
+    <button class="live-btn secondary" id="logoutBtn" type="button" style="display:none">Sign Out</button>
     <button class="live-btn secondary" id="editBtn" type="button">✎ Edit Budget</button>
     <button class="live-btn primary" id="saveBtn" type="button" style="display:none">Save Changes</button>
     <button class="live-btn secondary" id="cancelBtn" type="button" style="display:none">Cancel</button>
@@ -296,7 +315,7 @@ const pages=[
 ['risks','Assumptions & Risks']
 ];
 const nav=document.getElementById('nav');
-pages.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.id=id;b.onclick=()=>setPage(id);nav.appendChild(b)});
+if(nav){pages.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.id=id;b.onclick=()=>setPage(id);nav.appendChild(b)});}
 function setPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
@@ -312,307 +331,88 @@ setPage('executive');
 </script>
 
 <script id="live-data-layer">
-/*
-  MIRA 2027 LIVE DATA LAYER
-  Frontend -> Supabase -> calculated outputs.
-  If Supabase is not configured yet, the app runs in local demo mode and
-  keeps edits in localStorage so the UI can still be tested safely.
-*/
-const MIRA_CONFIG = window.MIRA_CONFIG || {
-  SUPABASE_URL: "",
-  SUPABASE_PUBLISHABLE_KEY: ""
+/* MIRA 2027 LIVE MANAGEMENT LAYER */
+const DEFAULT_INPUTS={
+ rooms_inventory:12, occupancy:87, adr:2353000,
+ breakfast_spend:150000, breakfast_capture:70, lunch_spend:180000, lunch_covers:300,
+ dinner_spend:220000, dinner_covers:300, non_guest_spend:200000, non_guest_covers:200,
+ recovery_visitors:140, recovery_daypass_price:350000, recovery_membership_m:15, recovery_other_m:5,
+ spa_rooms:2, spa_hours:8, spa_days:26, spa_utilisation:45, spa_avg_treatment:650000,
+ spa_launch_month:"April", adr_growth:6.5, cost_escalation:6, recovery_growth:18,
+ restaurant_relocation_month:"April"
 };
+const COMMENT_KEYS=[
+ ["executive",0,"Executive owner view"],["businessplan",0,"Business plan management principle"],
+ ["businessplan",1,"2027 strategic shift"],["monthly",0,"Monthly budget control"],["rooms",0,"Rooms management commentary"],
+ ["restaurant",0,"Restaurant management view"],["recovery",0,"Recovery management view"],["spa",0,"Spa investment view"],
+ ["manning",0,"Manning management rule"],["opex",0,"Operating costs business plan"],["pnl",0,"P&L prototype reference"],
+ ["transformation",0,"Transformation recommendation"],["transformation",1,"Transformation why this matters"]
+];
+let LIVE_STATE={...DEFAULT_INPUTS}, ORIGINAL_STATE={...DEFAULT_INPUTS}, EDITING=false, CURRENT_USER=null, USER_ROLE="viewer";
 
-const DEFAULT_INPUTS = {
-  rooms_inventory: 12,
-  occupancy: 87,
-  adr: 2353000,
-  breakfast_spend: 150000,
-  breakfast_capture: 70,
-  lunch_spend: 180000,
-  lunch_covers: 300,
-  dinner_spend: 220000,
-  dinner_covers: 300,
-  non_guest_spend: 200000,
-  non_guest_covers: 200,
-  recovery_visitors: 140,
-  recovery_daypass_price: 350000,
-  recovery_membership_m: 15,
-  recovery_other_m: 5,
-  spa_rooms: 2,
-  spa_hours: 8,
-  spa_days: 26,
-  spa_utilisation: 45,
-  spa_avg_treatment: 650000,
-  spa_launch_month: "April",
-  adr_growth: 6.5,
-  cost_escalation: 6,
-  recovery_growth: 18,
-  restaurant_relocation_month: "April"
-};
-
-let LIVE_STATE = {...DEFAULT_INPUTS};
-let ORIGINAL_STATE = {...DEFAULT_INPUTS};
-let EDITING = false;
-
-function money(v){
-  const n=Number(v||0);
-  if(n>=1e9) return `IDR ${(n/1e9).toFixed(2)}B`;
-  if(n>=1e6) return `IDR ${(n/1e6).toFixed(1)}M`;
-  if(n>=1e3) return `IDR ${(n/1e3).toFixed(0)}K`;
-  return `IDR ${Math.round(n).toLocaleString("en-US")}`;
-}
-function pct(v){return `${Number(v||0).toFixed(1)}%`;}
-function num(v){return Number(v||0);}
+function money(v){const n=Number(v||0);if(n>=1e9)return`IDR ${(n/1e9).toFixed(2)}B`;if(n>=1e6)return`IDR ${(n/1e6).toFixed(1)}M`;if(n>=1e3)return`IDR ${(n/1e3).toFixed(0)}K`;return`IDR ${Math.round(n).toLocaleString("en-US")}`}
+function pct(v){return`${Number(v||0).toFixed(1)}%`}
+function setStatus(text,cls=""){const e=document.getElementById("dataStatus"),d=document.getElementById("statusDot");if(e)e.textContent=text;if(d)d.className="status-dot "+cls}
 
 function calc(){
-  const s=LIVE_STATE;
-  const availableRN=num(s.rooms_inventory)*365;
-  const occupiedRN=availableRN*num(s.occupancy)/100;
-  const roomRevenue=occupiedRN*num(s.adr);
-  const revpar=availableRN?roomRevenue/availableRN:0;
-
-  // F&B: breakfast uses occupied room nights as a proxy for occupied guests.
-  const breakfast=occupiedRN*num(s.breakfast_capture)/100*num(s.breakfast_spend);
-  const lunch=num(s.lunch_covers)*num(s.lunch_spend)*12;
-  const dinner=num(s.dinner_covers)*num(s.dinner_spend)*12;
-  const nonguest=num(s.non_guest_covers)*num(s.non_guest_spend)*12;
-  const fbRevenue=breakfast+lunch+dinner+nonguest;
-
-  const recovery=(num(s.recovery_visitors)*num(s.recovery_daypass_price)+
-    (num(s.recovery_membership_m)+num(s.recovery_other_m))*1e6)*12;
-
-  // Capacity model: 1 treatment slot/hour. This is deliberately explicit
-  // so the assumption can be changed later if actual treatment duration differs.
-  const spaMonths = String(s.spa_launch_month).toLowerCase()==="april" ? 9 : 12;
-  const spaMonthly= num(s.spa_rooms)*num(s.spa_hours)*num(s.spa_days)*
-    num(s.spa_utilisation)/100*num(s.spa_avg_treatment);
-  const spaRevenue=spaMonthly*spaMonths;
-
-  const totalRevenue=roomRevenue+fbRevenue+recovery+spaRevenue;
-  return {availableRN,occupiedRN,roomRevenue,revpar,breakfast,lunch,dinner,nonguest,fbRevenue,recovery,spaMonthly,spaRevenue,totalRevenue};
-}
-
-function setStatus(text, cls=""){
-  const el=document.getElementById("dataStatus"), dot=document.getElementById("statusDot");
-  if(el) el.textContent=text;
-  if(dot) dot.className="status-dot "+cls;
+ const s=LIVE_STATE, availableRN=Number(s.rooms_inventory||0)*365, occupiedRN=availableRN*Number(s.occupancy||0)/100;
+ const roomRevenue=occupiedRN*Number(s.adr||0), revpar=availableRN?roomRevenue/availableRN:0;
+ const breakfast=occupiedRN*Number(s.breakfast_capture||0)/100*Number(s.breakfast_spend||0);
+ const lunch=Number(s.lunch_covers||0)*Number(s.lunch_spend||0)*12;
+ const dinner=Number(s.dinner_covers||0)*Number(s.dinner_spend||0)*12;
+ const nonguest=Number(s.non_guest_covers||0)*Number(s.non_guest_spend||0)*12;
+ const fbRevenue=breakfast+lunch+dinner+nonguest;
+ const recovery=(Number(s.recovery_visitors||0)*Number(s.recovery_daypass_price||0)+(Number(s.recovery_membership_m||0)+Number(s.recovery_other_m||0))*1e6)*12;
+ const spaMonths=String(s.spa_launch_month).toLowerCase()==="april"?9:12;
+ const spaMonthly=Number(s.spa_rooms||0)*Number(s.spa_hours||0)*Number(s.spa_days||0)*Number(s.spa_utilisation||0)/100*Number(s.spa_avg_treatment||0);
+ const spaRevenue=spaMonthly*spaMonths,totalRevenue=roomRevenue+fbRevenue+recovery+spaRevenue;
+ const directOpex=6326000000,gop=Math.max(0,totalRevenue-directOpex),gopMargin=totalRevenue?gop/totalRevenue*100:0;
+ return{availableRN,occupiedRN,roomRevenue,revpar,breakfast,lunch,dinner,nonguest,fbRevenue,recovery,spaMonthly,spaRevenue,totalRevenue,gop,gopMargin};
 }
 function updateCalcUI(){
-  const c=calc();
-  const ids={
-    "calc-room-revenue":money(c.roomRevenue),
-    "calc-fb-revenue":money(c.fbRevenue),
-    "calc-recovery-revenue":money(c.recovery),
-    "calc-spa-revenue":money(c.spaRevenue),
-    "annual-room-revenue":money(c.roomRevenue),
-    "annual-fb-revenue":money(c.fbRevenue),
-    "annual-recovery-revenue":money(c.recovery),
-    "annual-spa-revenue":money(c.spaRevenue),
-    "annual-total-revenue":money(c.totalRevenue)
-  };
-  Object.entries(ids).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v;});
-  document.querySelectorAll('[data-live-value]').forEach(el=>{
-    const key=el.dataset.liveValue;
-    if(key==="total_revenue") el.textContent=money(c.totalRevenue);
-    if(key==="room_revenue") el.textContent=money(c.roomRevenue);
-    if(key==="fb_revenue") el.textContent=money(c.fbRevenue);
-    if(key==="recovery_revenue") el.textContent=money(c.recovery);
-    if(key==="spa_revenue") el.textContent=money(c.spaRevenue);
-    if(key==="occupancy") el.textContent=pct(s.occupancy);
-    if(key==="adr") el.textContent=money(s.adr);
-    if(key==="revpar") el.textContent=money(c.revpar);
-  });
+ const c=calc(), s=LIVE_STATE;
+ const ids={"calc-room-revenue":money(c.roomRevenue),"calc-fb-revenue":money(c.fbRevenue),"calc-recovery-revenue":money(c.recovery),"calc-spa-revenue":money(c.spaRevenue),"annual-room-revenue":money(c.roomRevenue),"annual-fb-revenue":money(c.fbRevenue),"annual-recovery-revenue":money(c.recovery),"annual-spa-revenue":money(c.spaRevenue),"annual-total-revenue":money(c.totalRevenue)};
+ Object.entries(ids).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=v});
+ document.querySelectorAll('[data-live-value]').forEach(e=>{const k=e.dataset.liveValue;if(k==="total_revenue")e.textContent=money(c.totalRevenue);if(k==="room_revenue")e.textContent=money(c.roomRevenue);if(k==="fb_revenue")e.textContent=money(c.fbRevenue);if(k==="recovery_revenue")e.textContent=money(c.recovery);if(k==="spa_revenue")e.textContent=money(c.spaRevenue);if(k==="occupancy")e.textContent=pct(s.occupancy);if(k==="adr")e.textContent=money(s.adr);if(k==="revpar")e.textContent=money(c.revpar);if(k==="gop")e.textContent=money(c.gop);if(k==="gop_margin")e.textContent=pct(c.gopMargin)});
 }
-
-function createLiveBindings(){
-  document.querySelectorAll(".live-driver-panel input[data-key]").forEach(inp=>{
-    const key=inp.dataset.key;
-    if(LIVE_STATE[key]!==undefined) inp.value=LIVE_STATE[key];
-    inp.disabled=!EDITING;
-    inp.oninput=()=>{
-      const val=inp.type==="number"?Number(inp.value):inp.value;
-      LIVE_STATE[key]=val;
-      updateCalcUI();
-      refreshExecutiveNumbers();
-    };
-  });
-
-  const assumptionIds=Object.entries(assumption_map_js);
-  assumptionIds.forEach(([key,id])=>{
-    const inp=document.getElementById("input-"+id);
-    if(!inp)return;
-    if(LIVE_STATE[key]!==undefined) inp.value=LIVE_STATE[key] + (["occupancy","adr_growth","cost_escalation","recovery_growth","spa_utilisation"].includes(key)?"%":"");
-    inp.disabled=!EDITING;
-    inp.oninput=()=>{
-      let v=inp.value.replace("%","").trim();
-      LIVE_STATE[key]=["restaurant_relocation_month","spa_launch_month"].includes(key)?v:Number(v);
-      updateCalcUI();
-      refreshExecutiveNumbers();
-    };
-  });
-}
-
-const assumption_map_js={
-  occupancy:"occupancy",
-  adr_growth:"adr_growth",
-  cost_escalation:"cost_escalation",
-  recovery_growth:"recovery_growth",
-  spa_utilisation:"spa_utilisation",
-  restaurant_relocation_month:"restaurant_relocation_month",
-  spa_launch_month:"spa_launch_month"
-};
-
 function refreshExecutiveNumbers(){
-  const c=calc();
-  const cards=[...document.querySelectorAll("#executive .kpi")];
-  const replacements=[
-    ["2027 TOTAL REVENUE",money(c.totalRevenue)],
-    ["2027 OCCUPANCY",pct(LIVE_STATE.occupancy)],
-    ["2027 ADR",money(LIVE_STATE.adr)],
-    ["2027 GOP",money(Math.max(0,c.totalRevenue-6326000000)),],
-  ];
-  cards.forEach(card=>{
-    const label=card.querySelector(".klabel")?.textContent?.trim();
-    const value=card.querySelector(".kvalue");
-    if(!value)return;
-    const hit=replacements.find(x=>x[0]===label);
-    if(hit)value.textContent=hit[1];
-  });
-  // Replace the key P&L values shown in the executive bridge.
-  document.querySelectorAll("#executive td").forEach(td=>{
-    const t=td.textContent.trim();
-    if(t==="IDR 14.16B") td.textContent=money(c.totalRevenue);
-    if(t==="IDR 8.96B") td.textContent=money(c.roomRevenue);
-    if(t==="IDR 2.73B") td.textContent=money(c.fbRevenue);
-    if(t==="IDR 828.0M") td.textContent=money(c.recovery);
-    if(t==="IDR 1.22B") td.textContent=money(c.spaRevenue);
-  });
+ const c=calc(), repl={"2027 TOTAL REVENUE":money(c.totalRevenue),"2027 OCCUPANCY":pct(LIVE_STATE.occupancy),"2027 ADR":money(LIVE_STATE.adr),"2027 GOP":money(c.gop)};
+ document.querySelectorAll("#executive .kpi").forEach(card=>{const l=card.querySelector(".klabel")?.textContent?.trim(),v=card.querySelector(".kvalue");if(v&&repl[l])v.textContent=repl[l]});
 }
-
-async function supa(path, options={}){
-  const base=MIRA_CONFIG.SUPABASE_URL;
-  const key=MIRA_CONFIG.SUPABASE_PUBLISHABLE_KEY;
-  if(!base || !key) throw new Error("Supabase is not configured");
-  const res=await fetch(base+"/rest/v1/"+path,{
-    ...options,
-    headers:{
-      apikey:key,
-      Authorization:"Bearer "+key,
-      "Content-Type":"application/json",
-      ...(options.headers||{})
-    }
-  });
-  if(!res.ok) throw new Error(await res.text());
-  const text=await res.text();
-  return text?JSON.parse(text):null;
+function bindInputs(){
+ document.querySelectorAll(".live-driver-panel input[data-key]").forEach(inp=>{const k=inp.dataset.key;if(LIVE_STATE[k]!==undefined)inp.value=LIVE_STATE[k];inp.disabled=!EDITING;inp.oninput=()=>{LIVE_STATE[k]=inp.type==="number"?Number(inp.value):inp.value;updateCalcUI();refreshExecutiveNumbers()}});
+ const map={occupancy:"occupancy",adr_growth:"adr_growth",cost_escalation:"cost_escalation",recovery_growth:"recovery_growth",spa_utilisation:"spa_utilisation",restaurant_relocation_month:"restaurant_relocation_month",spa_launch_month:"spa_launch_month"};
+ Object.entries(map).forEach(([k,id])=>{const inp=document.getElementById("input-"+id);if(!inp)return;inp.value=LIVE_STATE[k]+(["occupancy","adr_growth","cost_escalation","recovery_growth","spa_utilisation"].includes(k)?"%":"");inp.disabled=!EDITING;inp.oninput=()=>{const v=inp.value.replace("%","").trim();LIVE_STATE[k]=["restaurant_relocation_month","spa_launch_month"].includes(k)?v:Number(v);updateCalcUI();refreshExecutiveNumbers()}});
 }
-
-async function loadFromSupabase(){
-  const rows=await supa("bp_inputs?select=input_key,value,text_value");
-  if(rows?.length){
-    rows.forEach(r=>{
-      LIVE_STATE[r.input_key]=r.text_value!==null && r.text_value!==undefined ? r.text_value : Number(r.value);
-    });
-    ORIGINAL_STATE={...LIVE_STATE};
-    localStorage.setItem("mira2027_inputs",JSON.stringify(LIVE_STATE));
-    setStatus("SUPABASE LIVE","live");
-    return true;
-  }
-  setStatus("SUPABASE CONNECTED · NO INPUTS","warn");
-  return false;
+function bindComments(){
+ const all=[...document.querySelectorAll(".comment")];
+ all.forEach((el,i)=>{el.dataset.commentIndex=i;el.contentEditable=EDITING?"true":"false";el.classList.toggle("editable",EDITING);if(EDITING&&!el.querySelector(".comment-edit-note")){const n=document.createElement("div");n.className="comment-edit-note";n.textContent="Editable management commentary — click and update the wording.";el.appendChild(n)}});
 }
-
-async function saveToSupabase(){
-  const rows=Object.entries(LIVE_STATE).map(([input_key,v])=>({
-    input_key,
-    value:typeof v==="number"?v:null,
-    text_value:typeof v==="string"?v:null,
-    updated_at:new Date().toISOString()
-  }));
-  await supa("bp_inputs?on_conflict=input_key",{
-    method:"POST",
-    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-    body:JSON.stringify(rows)
-  });
-  await supa("bp_audit_log",{
-    method:"POST",
-    body:JSON.stringify({
-      action:"UPDATE_INPUTS",
-      entity_type:"bp_inputs",
-      summary:"Updated 2027 budget drivers from Command Center"
-    })
-  });
-}
-
 function setEditMode(on){
-  EDITING=on;
-  document.getElementById("editBtn").style.display=on?"none":"inline-block";
-  document.getElementById("saveBtn").style.display=on?"inline-block":"none";
-  document.getElementById("cancelBtn").style.display=on?"inline-block":"none";
-  document.querySelectorAll(".live-driver-panel input").forEach(i=>{
-    i.disabled=!on;
-    i.classList.toggle("editing",on);
-  });
-  Object.values(assumption_map_js).forEach(id=>{
-    const i=document.getElementById("input-"+id);
-    if(i){i.disabled=!on;i.classList.toggle("editing",on);}
-  });
+ EDITING=on;document.getElementById("editBtn").style.display=on?"none":"inline-block";document.getElementById("saveBtn").style.display=on?"inline-block":"none";document.getElementById("cancelBtn").style.display=on?"inline-block":"none";
+ document.querySelectorAll(".live-driver-panel input").forEach(i=>{i.disabled=!on;i.classList.toggle("editing",on)});Object.values({occupancy:1,adr_growth:1,cost_escalation:1,recovery_growth:1,spa_utilisation:1,restaurant_relocation_month:1,spa_launch_month:1}).forEach(()=>{});bindInputs();bindComments();
 }
-
+async function loadInputs(){const rows=await MiraDB.select("bp_inputs","input_key,value,text_value");if(rows?.length){rows.forEach(r=>LIVE_STATE[r.input_key]=r.text_value!==null&&r.text_value!==undefined?r.text_value:Number(r.value));ORIGINAL_STATE={...LIVE_STATE};localStorage.setItem("mira2027_inputs",JSON.stringify(LIVE_STATE));}}
+async function saveInputs(){const rows=Object.entries(LIVE_STATE).map(([input_key,v])=>({input_key,value:typeof v==="number"?v:null,text_value:typeof v==="string"?v:null,updated_at:new Date().toISOString()}));await MiraDB.upsert("bp_inputs",rows,"input_key");}
+async function loadComments(){try{const rows=await MiraDB.select("bp_comments","comment_key,body");rows?.forEach(r=>{const e=document.querySelector(`[data-comment-key="${CSS.escape(r.comment_key)}"]`);if(e)e.innerHTML=r.body})}catch(e){console.warn("Comments not loaded",e)}}
+async function saveComments(){const rows=[...document.querySelectorAll(".comment")].map((el,i)=>({comment_key:"comment_"+i,body:el.innerHTML.replace(/<div class="comment-edit-note">.*?<\/div>/g,""),updated_at:new Date().toISOString()}));await MiraDB.upsert("bp_comments",rows,"comment_key");}
+function tagComments(){document.querySelectorAll(".comment").forEach((e,i)=>e.dataset.commentKey="comment_"+i)}
 async function saveChanges(){
-  try{
-    setStatus("SAVING…","warn");
-    if(MIRA_CONFIG.SUPABASE_URL && MIRA_CONFIG.SUPABASE_PUBLISHABLE_KEY){
-      await saveToSupabase();
-    }else{
-      localStorage.setItem("mira2027_inputs",JSON.stringify(LIVE_STATE));
-    }
-    ORIGINAL_STATE={...LIVE_STATE};
-    const t=new Date();
-    document.getElementById("saveTime").textContent="Saved "+t.toLocaleTimeString();
-    setStatus(MIRA_CONFIG.SUPABASE_URL?"SUPABASE LIVE":"LOCAL DEMO MODE",MIRA_CONFIG.SUPABASE_URL?"live":"warn");
-    setEditMode(false);
-    refreshExecutiveNumbers();
-    updateCalcUI();
-  }catch(e){
-    console.error(e);
-    setStatus("SAVE FAILED","warn");
-    alert("Save failed. Check Supabase configuration, RLS policies and browser console.");
-  }
-}
+ try{setStatus("SAVING…","warn");if(MiraDB.isConfigured()){await saveInputs();await saveComments();await MiraDB.audit("UPDATE_BUDGET","Updated budget drivers and management commentary");localStorage.setItem("mira2027_inputs",JSON.stringify(LIVE_STATE));setStatus("SUPABASE LIVE","live")}else{localStorage.setItem("mira2027_inputs",JSON.stringify(LIVE_STATE));setStatus("LOCAL DEMO MODE","warn")}
+ ORIGINAL_STATE={...LIVE_STATE};document.getElementById("saveTime").textContent="Saved "+new Date().toLocaleTimeString();setEditMode(false);updateCalcUI();refreshExecutiveNumbers();
+ }catch(e){console.error(e);setStatus("SAVE FAILED","warn");alert("Save failed: "+e.message)}}
+function cancelChanges(){LIVE_STATE={...ORIGINAL_STATE};bindInputs();setEditMode(false);updateCalcUI();refreshExecutiveNumbers()}
+async function startEdit(){if(!MiraDB.isConfigured()){setEditMode(true);return}if(!CURRENT_USER){document.getElementById("authOverlay").style.display="flex";return}if(!["admin","editor","finance"].includes(USER_ROLE)){alert("Your account is view-only.");return}setEditMode(true)}
+async function refreshAuth(){CURRENT_USER=await MiraDB.getUser();if(CURRENT_USER){USER_ROLE=await MiraDB.getRole(CURRENT_USER.id);document.getElementById("userChip").style.display="inline-block";document.getElementById("userChip").textContent=CURRENT_USER.email+" · "+USER_ROLE;document.getElementById("loginOpenBtn").style.display="none";document.getElementById("logoutBtn").style.display="inline-block";if(USER_ROLE==="viewer")document.getElementById("editBtn").textContent="View Only"}else{document.getElementById("userChip").style.display="none";document.getElementById("loginOpenBtn").style.display="inline-block";document.getElementById("logoutBtn").style.display="none"}}
+async function initLive(){try{const local=localStorage.getItem("mira2027_inputs");if(local)LIVE_STATE={...DEFAULT_INPUTS,...JSON.parse(local)};if(MiraDB.isConfigured()){await refreshAuth();try{await loadInputs();await loadComments();setStatus("SUPABASE LIVE","live")}catch(e){console.warn(e);setStatus("SUPABASE ERROR · LOCAL FALLBACK","warn")}}else setStatus("LOCAL DEMO MODE","warn")}finally{tagComments();bindInputs();updateCalcUI();refreshExecutiveNumbers();setEditMode(false)}}
 
-function cancelChanges(){
-  LIVE_STATE={...ORIGINAL_STATE};
-  createLiveBindings();
-  setEditMode(false);
-  updateCalcUI();
-  refreshExecutiveNumbers();
-}
-
-async function initLive(){
-  try{
-    const local=localStorage.getItem("mira2027_inputs");
-    if(local) LIVE_STATE={...DEFAULT_INPUTS,...JSON.parse(local)};
-    if(MIRA_CONFIG.SUPABASE_URL && MIRA_CONFIG.SUPABASE_PUBLISHABLE_KEY){
-      try{await loadFromSupabase();}catch(e){console.warn("Supabase load failed",e);setStatus("SUPABASE ERROR · LOCAL FALLBACK","warn");}
-    }else{
-      setStatus("LOCAL DEMO MODE","warn");
-    }
-  }finally{
-    createLiveBindings();
-    updateCalcUI();
-    refreshExecutiveNumbers();
-    setEditMode(false);
-  }
-}
-
-document.addEventListener("DOMContentLoaded",()=>{
-  document.getElementById("editBtn")?.addEventListener("click",()=>setEditMode(true));
-  document.getElementById("saveBtn")?.addEventListener("click",saveChanges);
-  document.getElementById("cancelBtn")?.addEventListener("click",cancelChanges);
-  initLive();
+document.addEventListener("DOMContentLoaded",async()=>{
+ document.getElementById("editBtn")?.addEventListener("click",startEdit);document.getElementById("saveBtn")?.addEventListener("click",saveChanges);document.getElementById("cancelBtn")?.addEventListener("click",cancelChanges);
+ document.getElementById("loginOpenBtn")?.addEventListener("click",()=>document.getElementById("authOverlay").style.display="flex");
+ document.getElementById("loginBtn")?.addEventListener("click",async()=>{const msg=document.getElementById("loginMsg");msg.textContent="Signing in…";try{await MiraDB.signIn(document.getElementById("loginEmail").value.trim(),document.getElementById("loginPassword").value);document.getElementById("authOverlay").style.display="none";msg.textContent="";await refreshAuth()}catch(e){msg.textContent=e.message||"Sign-in failed"}});
+ document.getElementById("logoutBtn")?.addEventListener("click",async()=>{await MiraDB.signOut();await refreshAuth();setEditMode(false)});
+ initLive();
 });
 </script>
- <script src="supabase.js"></script>
+<script src="supabase.js"></script>
 </body></html>
